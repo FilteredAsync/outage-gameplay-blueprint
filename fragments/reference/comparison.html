@@ -1,0 +1,212 @@
+<p class="eyebrow">REFERENCE · THE COMPETITOR DOSSIER</p>
+<h1>Versus MAFIA</h1>
+<p class="kicker">The one game in this genre that has already won its audience, read closely enough to know exactly which of our differences are real.</p>
+
+<ul class="toc">
+  <li><a href="#cp-record">The platform record</a></li>
+  <li><a href="#cp-phases">Phase structure and timings</a></li>
+  <li><a href="#cp-kill">The kill and the downed window</a></li>
+  <li><a href="#cp-vote">The vote</a></li>
+  <li><a href="#cp-systems">Their systems, briefly</a></li>
+  <li><a href="#cp-strong">Where they are genuinely strong</a></li>
+  <li><a href="#cp-assumptions">The assumptions we reject</a></li>
+  <li><a href="#cp-defence">What we can honestly claim</a></li>
+</ul>
+
+<h2 id="cp-record">The platform record</h2>
+
+<p>MAFIA is the benchmark. Its root place was created on <strong>2025-04-06</strong> and has taken
+<strong>62,322,786 visits</strong> at <strong>96.8% approval</strong>, with <strong>205,637</strong> favourites,
+roughly <strong>6,100</strong> concurrent players and an all-time peak of <strong>7,894</strong>. Servers hold
+<strong>49</strong> players. The universe forces R15 through <code>MorphToR15</code>, carries <strong>zero
+badges</strong>, and spans nine places — an entry place that teleports into a main game, a separate Pro Lobby
+and a tutorial — all belonging to this single title. The owning group has <strong>126,260</strong> members.
+Average session length is <strong>12.21 minutes</strong>.<sup class="ref"><a href="#cp-note-1">[1]</a></sup></p>
+
+<p>The number that matters most is not any of those. It is the delta against their own previous version, which sat
+at <strong>64.1% approval</strong>, 18.5M visits and a peak of 3,187 concurrent. Same team, same genre, same
+audience, remade.<sup class="ref"><a href="#cp-note-1">[1]</a></sup> Execution tripled the ceiling, not the
+concept — and a differentiated concept will not by itself beat a well-executed familiar one.</p>
+
+<p class="meta">Universe 7497471789 · root place 113232329524315 · genre Survival · republished 2026-08-06</p>
+
+<h2 id="cp-phases">Phase structure and timings</h2>
+
+<p>Their loop is a tight, legible day/night alternation with published numbers. A full cycle is roughly a
+hundred seconds of daylight wrapped around a night that, in practice, usually collapses to fifteen or
+twenty-five.</p>
+
+<table>
+  <tr><th>Phase</th><th>Duration</th><th>What happens</th></tr>
+  <tr><td>First Day</td><td>15s</td><td>Setup window, not a discussion. Perk selection happens here.<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Night</td><td>up to 90s</td><td>Free-roam on a dark map; nobody is frozen. Every player carries a flashlight. Chat is restricted for all except the Mafia, who hold a private channel.<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td></tr>
+  <tr><td>Night, after an attack</td><td>cut to 15s</td><td>25s or 12s under the bleedout-modifying perks.<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td></tr>
+  <tr><td>Transition</td><td>window, not a hard cut</td><td>Corpses persist at the kill site.<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td></tr>
+  <tr><td>Discussion</td><td>60s</td><td>One global text channel. Excluded: a Witch-silenced player, the Detainer, and the detainee.<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Voting</td><td>30s</td><td>Flat vote plus an explicit Skip. No nomination, seconding or trial step.<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Grace</td><td>10s</td><td>Then night again.<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+</table>
+
+<p>One rule sits outside the table and is worth isolating, because our entire
+<a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">core inversion</a>
+is a reaction to it: <strong>two consecutive killless nights automatically eliminate the Mafia member with the
+fewest kills</strong>.<sup class="ref"><a href="#cp-note-2">[2]</a></sup> It is an anti-stall device, and it
+works, but it works by pointing the gun at the killer for a stalemate the town is producing.</p>
+
+<h2 id="cp-kill">The kill and the downed window</h2>
+
+<p>Their kill is aimed and fired in the world — a gun at any range or a knife up close — and it is hard-capped
+rather than rate-limited. Exactly one Mafia kill lands per night; two simultaneous attempts resolve as one
+success and one failure, and the failure tends to expose the attacker.<sup class="ref"><a href="#cp-note-3">[3]</a></sup></p>
+
+<table>
+  <tr><th>Element</th><th>MAFIA</th><th>Outage</th></tr>
+  <tr><td>Kills per dark period</td><td>Exactly one lands, by rule<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td><td>Target 1–2, via <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating cost</a> rather than a cap</td></tr>
+  <tr><td>Reach</td><td>Gun at any range, or knife close<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td><td>Knife only; physical approach and a commitment window</td></tr>
+  <tr><td>Downed timer</td><td>10s, or 20s with Hardened Vitality, 6.5s with Survivor's Surge<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td><td>The <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleed-out</a> is the primary tuning surface, set against medic traversal time</td></tr>
+  <tr><td>Rescue</td><td>Doctor reaches the body and presses a key; wounded players are highlighted when the Doctor is in range<sup class="ref"><a href="#cp-note-4">[4]</a></sup></td><td>Traversal race, with the downed player retaining agency</td></tr>
+  <tr><td>Skipping the window</td><td>Bloodlust and the Jester's post-win haunt make kills instant and unsaveable<sup class="ref"><a href="#cp-note-5">[5]</a></sup></td><td>Finishing is available but costs information</td></tr>
+  <tr><td>Clock effect</td><td>Night cut to 15s on a connect<sup class="ref"><a href="#cp-note-3">[3]</a></sup></td><td>Outage periods do not shorten on a kill</td></tr>
+</table>
+
+<h2 id="cp-vote">The vote</h2>
+
+<p>Their vote is deliberately frictionless, and most of its interesting behaviour comes from role effects layered
+on top rather than from the vote itself.</p>
+
+<table>
+  <tr><th>Rule</th><th>Behaviour</th></tr>
+  <tr><td>Window</td><td>30 seconds, flat vote, explicit Skip option<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Early exit</td><td>A Skip majority ends voting immediately<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Skip lockout</td><td>Skip is disabled at 5 or fewer alive<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Ties</td><td>With no Judge, nobody is eliminated; with a Judge, the Judge decides<sup class="ref"><a href="#cp-note-2">[2]</a></sup></td></tr>
+  <tr><td>Interference</td><td>The Suppressor deletes one player's vote<sup class="ref"><a href="#cp-note-4">[4]</a></sup></td></tr>
+  <tr><td>Staging</td><td>Maps are built around a central voting area with sitting animations<sup class="ref"><a href="#cp-note-6">[6]</a></sup></td></tr>
+</table>
+
+<p>Outage's vote is not a reskin of this. Calling one
+<a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">costs power</a>, drawn from
+the same <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">finite generator charge</a>
+that restoration needs, which prices the "let's just skip and see" habit their thirty-second window makes free.
+We also explicitly reject a Judge-style tiebreaker role: it is a patch on a system where ties are common, and
+with scarce votes a tie should simply mean wasted power.</p>
+
+<h2 id="cp-systems">Their systems, briefly</h2>
+
+<p>Thirteen roles across three factions: eight Town, two Evil and three Neutral. The Town spread covers
+investigation and protection (Detective, Doctor), vote manipulation (Judge, Suppressor), detention, trap-clearing
+and a Vigilante who takes a public day-phase shot and dies if the target was innocent. Evil is the Mafia plus a
+Witch who silences one player and cannot be killed by her own side. Neutrals are a Bodyguard, a Jester who wins by
+being voted out and then takes a Doctor-proof revenge kill, and a Saboteur who drops slowing traps, locks doors
+and lockers, and wins by merely surviving. Roles are gated by lobby size — Detective at 3, Judge at 8, Vigilante
+at 10, Suppressor at 11, Bodyguard at 13 — and role reveal on death is role-specific, with concealment as the
+default.<sup class="ref"><a href="#cp-note-4">[4]</a></sup> One of the eight Town roles, the Civilian, has no
+ability whatsoever, which is their clearest content gap and one we do not intend to reproduce.</p>
+
+<p>The roster splits by phase — Detective and Doctor act in darkness, Judge, Suppressor and Vigilante in daylight.
+Our <a class="x" data-go="roles/framework" href="#roles/framework">role framework</a> makes that split the primary
+axis rather than an emergent property, because a roster weighted toward one phase leaves the other empty.</p>
+
+<p>Underneath the roles sits a purchased layer. Perks are bought with soft currency from a daily-rotating lobby
+shop and swapped before night: the EMP Device kills every flashlight map-wide twice per night with a five-second
+reactivation, Adapted Eyesight grants 2.5 seconds of vision in darkness, Silencer removes the muzzle flash and
+caps gunshot audio at 80 studs, Without a Trace erases prints and makes corpses
+unreportable.<sup class="ref"><a href="#cp-note-5">[5]</a></sup> Forensics runs on the same substrate — the
+Detective has night vision and up to three scans per night, a scan on a footprint identifies its owner and draws
+an arrow to that player's current position, and handprints read on doors, lockers and
+closets.<sup class="ref"><a href="#cp-note-7">[7]</a></sup> Monetisation is three passes totalling 1,717 R$ plus
+two soft currencies: Credits buy disguises and perks, Tokens buy role boosts and map-vote
+boosts.<sup class="ref"><a href="#cp-note-8">[8]</a></sup> Around nineteen maps are listed, roughly fourteen
+playable.<sup class="ref"><a href="#cp-note-6">[6]</a></sup></p>
+
+<div class="note"><span class="t">Note</span><p>A fourth faction called the Veil, with roles named Harbinger,
+Mirage and Poisoner, has been reported for a forthcoming version. This is <strong>unconfirmed</strong> — two
+research passes found it on the wiki, one could not retrieve it, and the community source is a single social post.
+MAFIA currently ships three factions, and nothing in this document should be planned against a fourth.</p></div>
+
+<h2 id="cp-strong">Where they are genuinely strong</h2>
+
+<p>Three things they do well, which we should be honest about rather than defensive.</p>
+
+<p><strong>The night kill is spectacle.</strong> Aiming and firing in first person, in the dark, at a specific
+body, with a muzzle flash that is a positional occludable world light rather than a broadcast screen effect — and
+a perk that removes it — is good craft. It makes the kill an event with a physical location other players are
+near or not near. Our knife inherits the instinct: physical approach, a locked commitment window, no targeting
+menu.</p>
+
+<p><strong>The downed window makes the Doctor matter.</strong> Ten seconds is short, but it converts a save into a
+race across real geometry, and the flashlight-flash-over-a-corpse signal players invented to summon a Doctor is
+the sort of emergent literacy a design should be proud of. The lesson we take is the shape rather than the number:
+the interval between struck and dead is where the most interesting play lives.</p>
+
+<p><strong>Progression and shops are mature.</strong> Disguises replace the Roblox avatar and render in the
+first-person viewmodel, perks rotate daily, boosts are purchasable, maps are voted on — a live-service skeleton
+iterated on for a year. Most instructive is a de-escalation: their legacy version sold seventeen passes including
+per-role odds, and the remake collapsed that into one boost pass plus a token
+drip.<sup class="ref"><a href="#cp-note-8">[8]</a></sup> The advantage is still sold. It is simply no longer a
+wall of pay-to-win SKUs on the store page.</p>
+
+<h2 id="cp-assumptions">The assumptions we reject</h2>
+
+<p>Their design is coherent, but it rests on three loads that our thesis will not carry.</p>
+
+<p><strong>Identification is free.</strong> Every player carries a flashlight at night,<sup class="ref"><a href="#cp-note-3">[3]</a></sup>
+and — observed in play, not documented anywhere — player names render above heads, which makes the shooter obvious
+to anyone with line of sight. Together these solve the hard problem of a 3D deduction game before the round
+starts: seeing someone is knowing who they are. Everything downstream must then re-introduce doubt, which is what
+the EMP Device and the Silencer are for. Outage removes the assumption at the root —
+<a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a>,
+scarce and directional light, the avatar itself as the recognition system. Their darkness is a purchased, timed,
+twice-per-night tactical state layered on a lit game; ours is the default condition of the world. That is a
+difference of centrality, not of invention, and it should never be written as though they lack a blackout.</p>
+
+<p><strong>The day is a discussion timer.</strong> Sixty seconds of talking, thirty of voting, ten of grace, and in
+none of it does the Town have an objective beyond surviving and accusing.<sup class="ref"><a href="#cp-note-2">[2]</a></sup>
+Nothing is produced, nothing is at stake spatially, and a player with no read has nothing to do. Our
+<a class="x" data-go="cycle/light" href="#cycle/light">light phase is work</a> — restoration labour that requires
+simultaneous inputs at separated stations, which supplies cover actions for every role and gives the argument
+about who goes where somewhere to happen.</p>
+
+<p><strong>The anti-stall punishes the wrong player.</strong> Two killless nights and the least productive Mafia
+member is removed.<sup class="ref"><a href="#cp-note-2">[2]</a></sup> The stalemate it addresses is real, and their
+own strategy guidance produces it: the Town is advised to stay in large groups and to run if alone. But the crowd
+is the Town's behaviour, and the rule fines the killer for it. Our correction is structural rather than punitive.
+Grouping loses the Town the game on its own terms, because restoration cannot be completed by a huddle; nobody is
+eliminated by a timer; the Town must break itself up voluntarily, and that argument is free content.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Their R15 enforcement gets them working layered clothing and
+the full accessory catalogue — precisely the silhouette variety our identity system depends on. Outage's existing
+R6 rigs cannot wear layered items. This is an open decision and it needs making early, because it constrains the
+recognition mechanic more than any other unresolved item. See <a class="x" data-go="reference/open" href="#reference/open">open
+questions</a>.</p></div>
+
+<h2 id="cp-defence">What we can honestly claim</h2>
+
+<p>Outage will be compared to MAFIA whether or not the comparison is fair, and the defence is not a list of novel
+parts. Most of our parts have prior art there: they black out the map, they run forensic investigation rather than
+alignment checks, they replace the Roblox avatar with a chosen character model, they make the muzzle flash a real
+world light. Claiming to have invented any of that is both false and easily checked by any player who has spent an
+evening in their servers.</p>
+
+<p>The defence is a different centre of gravity. In MAFIA darkness is a resource one faction can buy; in Outage it
+is the condition both factions organise around. Their forensic scan resolves to certainty plus a live position
+arrow — an answer; ours stays partial and contestable, which is what makes testimony, and lying about testimony,
+the social material. Their information layer is purchased with earned currency and therefore carries permanent
+balance debt, since every nerf devalues something a player paid for; ours stays inside roles. Their disguise is
+flavour because nameplates render over it; ours is the identification mechanism because nothing else names you.
+And their Town has no objective, while ours has one that cannot be completed by standing together.</p>
+
+<p>Those four differences are enough, and stated plainly they persuade better than a novelty claim would, because
+they describe what a match feels like rather than what a feature list contains.</p>
+
+<h2 id="cp-references">References</h2>
+<ol class="references">
+  <li id="cp-note-1"><a class="ext" href="https://www.roblox.com/games/113232329524315/MAFIA">"MAFIA"</a>. Roblox. TOPLINE STUDIOS INC. Retrieved August 2026.</li>
+  <li id="cp-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-4"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-5"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-6"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Maps">"Maps"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-7"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="cp-note-8"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Gamepasses">"Gamepasses"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

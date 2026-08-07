@@ -1,0 +1,69 @@
+<p class="eyebrow">THE CYCLE · THE BLACKOUT</p>
+<h1>Dark phase</h1>
+<p class="kicker">The outage is not an interval between conversations; it is the phase the game is named after, and no seat is allowed to stand still inside it.</p>
+
+<ul class="toc">
+  <li><a href="#dk-perception">What the dark actually does</a></li>
+  <li><a href="#dk-killer">The killer's options</a></li>
+  <li><a href="#dk-seats">Investigator and medic</a></li>
+  <li><a href="#dk-civilian">The civilian, in full</a></li>
+  <li><a href="#dk-minute">Minute to minute</a></li>
+  <li><a href="#dk-end">How the phase ends</a></li>
+</ul>
+
+<h2 id="dk-perception">What the dark actually does</h2>
+
+<p>Unaided, you see a body-length or two of floor and the shape directly in front of you; everything past that is geometry you remember, not geometry you can see. Roughly ten studs of useful vision is the number to prototype against: short enough that a room is not readable from its doorway, long enough that the person beside you is a person rather than a rumour. <em>Silhouette at conversational distance</em> is the best identification most players ever get, which only means anything because there are <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a> to fall back on.</p>
+
+<p>Light is scarce, directional, and expensive in two currencies. A carried light costs socially: it shows you the room and shows you to the room, and its holder is the only person in the corridor who can be described afterwards. Fixed lighting costs literally, drawing on the same <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge</a> the town needs to win, so a well-lit workspace is a small ongoing surrender. The deliberate contrast: in MAFIA every player carries a flashlight into a freely roamed dark map.<sup class="ref"><a href="#dk-note-1">[1]</a></sup> A group needs light to stay a group, and the light is what makes it findable.</p>
+
+<p>Sound carries where sight does not, so the dark is largely an audio game: footsteps, a door, a barricade going up, a body hitting the floor, a scream with a direction attached, and the deliberately escalating signature of <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">repeat kills</a>. Sound gives bearing and rarely gives identity. That asymmetry — direction without an actor — is the raw material the light phase runs on.</p>
+
+<div class="note"><span class="t">Note</span><p>Darkness is not a novelty. MAFIA's Mafia buys the EMP Device perk, which kills every flashlight on the map twice a night, and the Town answers with a purchased counter-perk granting a few seconds of vision in the dark.<sup class="ref"><a href="#dk-note-2">[2]</a></sup> The Outage difference is centrality, not invention: there, darkness is a timed tactical state layered onto a lit game; here it is the default condition of the world. Their names also render above heads (observed in play), so their darkness hides position while identity stays free.</p></div>
+
+<h2 id="dk-killer">The killer's options</h2>
+
+<p>The phase offers four verbs, and the play is in choosing between them. First, approach and use the <a class="x" data-go="systems/kill" href="#systems/kill">knife</a> — closing the distance in person and paying a locked commitment window in which a well-aimed light exposes you completely. Second, sabotage: manufacturing isolation instead of waiting for it, by triggering an outage early or holding one open at a traceable cost. Third, the choice after a strike lands — <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">walk away or finish</a>, clean versus certain. Fourth, do nothing but be seen doing ordinary work: an outage spent building an alibi is spent well.</p>
+
+<p>Because identity is unreliable and the kill needs proximity, the crowd is the <em>best</em> place to work rather than the worst — the <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">core inversion</a>, which turns a huddle into a target-rich room instead of a wall of witnesses. And because the killer can also win by running the generator to zero, stalling is a strategy rather than a failure state. MAFIA has to punish the equivalent behaviour directly: two consecutive nights without a kill automatically eliminates the Mafia member with the fewest kills.<sup class="ref"><a href="#dk-note-3">[3]</a></sup> Outage needs no such stick: a persistent outage already drains the resource the town needs.</p>
+
+<h2 id="dk-seats">Investigator and medic</h2>
+
+<p>Phase gating switches the investigative kit off in the dark. That does not leave the investigator idle; it changes the job from <em>querying</em> to <em>witnessing</em>. In the dark they are a person taking good notes: where a scream came from, what a briefly lit silhouette was wearing, how many seconds passed between somebody walking off and the lights dying. None of it resolves in the moment, and all of it becomes chargeable in the <a class="x" data-go="cycle/light" href="#cycle/light">light</a>, where it feeds <a class="x" data-go="systems/evidence" href="#systems/evidence">partial evidence</a> rather than an answer.</p>
+
+<p>MAFIA's Detective is a night-active forensics role with night vision and up to three scans per night; a scan on a footprint identifies its owner and draws an arrow to that player's current position.<sup class="ref"><a href="#dk-note-4">[4]</a></sup> Outage's investigator is the opposite shape: blind and mortal in the dark, useful in the light, and even then producing testimony that can be argued with rather than a name and a bearing. They must also look like everyone else while witnessing — a role that visibly does nothing in the dark has identified itself.</p>
+
+<p>The medic runs the opposite schedule: the dark is their busiest phase. A struck victim is bleeding out rather than dead, so the medic's whole game is the traversal race that creates: hearing a scream, judging whether it is bait, and moving toward the one place on the map where the killer demonstrably was. Reaching the body usually needs light, which announces the rescue to the person who caused it. MAFIA's Doctor is structurally similar: reach the body, press a key, with wounded players highlighted once in range.<sup class="ref"><a href="#dk-note-5">[5]</a></sup> The difference is in the numbers, not the verb: their bleed-out is a fixed constant, ours is the <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">primary tuning surface of the design</a>.</p>
+
+<h2 id="dk-civilian">The civilian, in full</h2>
+
+<p>This seat decides whether the dark phase is any good, and it is both the most common and the easiest to leave holding nothing. MAFIA's Civilian has no ability whatsoever,<sup class="ref"><a href="#dk-note-6">[6]</a></sup> and because their specials are gated behind lobby-size thresholds, a large round leaves several players with a flashlight and no verb.<sup class="ref"><a href="#dk-note-7">[7]</a></sup> Outage must not reproduce that. The civilian's dark phase is built from six real actions.</p>
+
+<p><strong>Restoration.</strong> The default job is to be somewhere else, holding an input that only counts if someone else is holding theirs simultaneously in a separated place. This is what makes huddling lose, and it makes stations the killer's shopping list: everyone knows where the work is. <strong>Hiding.</strong> Breaking line of sight is a genuine move, not a forfeit, but it carries a price: a hidden civilian is not restoring, and the town loses to a prolonged outage. <strong>Barricading.</strong> Doors and furniture buy seconds, make noise doing it, and leave a state change that survives into the light, where a barricade nobody claims to have built is testimony. <strong>Holding a light for someone.</strong> The two-person unit — one works, one lights and watches — is the most human thing in the design, and the light-holder is statistically the one who dies. <strong>Listening.</strong> Standing still as a sensor trades contribution for information. <strong>Moving.</strong> Travel between stations is where deaths happen; route, companion, and whether to travel lit are decisions with no safe answer.</p>
+
+<p>Even downed, the civilian keeps verbs: crawling, screaming, aiming or dropping a light, marking a surface. A dying player is still generating evidence.</p>
+
+<h2 id="dk-minute">Minute to minute</h2>
+
+<p>The texture of the phase is a chain of small, uncomfortable trades. You are at a station with an input part-finished. You hear a door. Do you kill your light — blind but anonymous — or keep working by it? Someone speaks nearby, and their words are not proof of their body. A scream lands to the north; instinct says run to it, but the better civilian play is usually to finish the input, because bringing the lights back is a better rescue than arriving unarmed where the knife is.</p>
+
+<p>Then two players meet in a corridor and neither is sure of the other. That moment — the pause, the light raised, the decision to walk together or apart — is the game. It is produced by scarcity of perception, not by a mechanic that announces itself, which is why the dark must not be shortened to make room for talking.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Dark-phase communication is undecided. MAFIA restricts chat for everyone at night except the Mafia, who keep a private channel.<sup class="ref"><a href="#dk-note-1">[1]</a></sup> A restriction that severe would delete the misidentification play above, since the interesting case is hearing someone and still not knowing them. Whether Outage restricts range, channel, or nothing at all needs a prototype.</p></div>
+
+<h2 id="dk-end">How the phase ends</h2>
+
+<p>The outage runs on a base cycle and ends when that cycle turns, unless the killer pays the traceable cost of holding it open, or the town ends it early by completing a restoration sequence. Ending it early is not free: restoration draws on the same finite charge as everything else, so a town that panics the lights back on has bought safety with the resource it needs to win. Enduring a dark phase is sometimes correct — which is precisely why the civilian's six verbs have to be substantial.</p>
+
+<p>The transition should be a ramp rather than a cut, so that where everyone stands when the lights return is information — a lesson MAFIA already teaches with its transition window and persistent corpses.<sup class="ref"><a href="#dk-note-1">[1]</a></sup> Crucially, a kill does <em>not</em> end the phase here. In MAFIA an attack cuts the night clock to fifteen seconds, so their investigative roles only get a full night if the Mafia stalls.<sup class="ref"><a href="#dk-note-1">[1]</a></sup> In Outage a kill changes the price of the next one and leaves the clock alone. What crosses into the <a class="x" data-go="cycle/light" href="#cycle/light">light</a> is blood, open doors, barricades, an outage timestamp, and everyone's imperfect memory of a lit silhouette.</p>
+
+<h2 id="dk-references">References</h2>
+<ol class="references">
+  <li id="dk-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-4"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Detective">"Detective"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-5"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Doctor">"Doctor"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-6"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Civilian">"Civilian"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dk-note-7"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

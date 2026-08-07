@@ -1,0 +1,106 @@
+<p class="eyebrow">OVERVIEW · THE ROUND LOOP</p>
+<h1>The round loop</h1>
+<p class="kicker">The end-to-end sequence of a match, written so that every phase has a named trigger, a named terminator, and an explicit list of what survives the boundary.</p>
+
+<ul class="toc">
+  <li><a href="#lp-shape">The shape of a match</a></li>
+  <li><a href="#lp-sequence">The sequence, step by step</a></li>
+  <li><a href="#lp-transitions">Phase transitions</a></li>
+  <li><a href="#lp-carry">What crosses the boundary</a></li>
+  <li><a href="#lp-tuning">Durations that are not decided</a></li>
+  <li><a href="#lp-ending">How the loop ends</a></li>
+</ul>
+
+<h2 id="lp-shape">The shape of a match</h2>
+
+<p>A match of Outage is not a schedule of scenes but an alternation between two states — power on and power off — where each grants one side its verbs and takes the other's away, as set out in <a class="x" data-go="cycle/power" href="#cycle/power">the power system</a>. The dark ends because somebody restored power; the light ends because the cycle rolled over or the killer forced it. Every boundary below therefore carries two things: what opens a phase, and what closes it. Never collapse them into one timer.</p>
+
+<p>The comparison worth holding is a fixed clock. In MAFIA the round is a metronome: a fifteen-second opening day for perk selection, sixty seconds of discussion, thirty of voting, ten of grace.<sup class="ref"><a href="#lp-note-1">[1]</a></sup> The night runs up to ninety seconds but is cut to fifteen the instant an attack connects, so the hunt collapses whenever it is used.<sup class="ref"><a href="#lp-note-2">[2]</a></sup> That is a loop where players fill time; Outage's is one where players end phases, and the ending is the contested act.</p>
+
+<h2 id="lp-sequence">The sequence, step by step</h2>
+
+<p>Canonical order; steps 3 through 11 repeat until a win condition resolves.</p>
+
+<ol>
+  <li><strong>Match start and role assignment.</strong> Roles are drawn from the <a class="x" data-go="roles/framework" href="#roles/framework">framework</a> — sorted first on phase, not alignment — and delivered privately through the reveal cutscene. Charge is set to its starting value. Players enter wearing the outfit they assembled in the dressing room, now their <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">only identifier</a>.</li>
+
+  <li><strong>First light phase.</strong> The match opens in the investigators' state, so players can find restoration stations, learn sightlines, and register the outfits around them. Orientation with real work in it, not a lobby.</li>
+
+  <li><strong>Transition into darkness.</strong> The light ends when the base outage cycle rolls over, or earlier if the killer triggers one at a traceable cost — an outage beginning suspiciously soon after someone walked off is itself evidence. The fall should read as a failure, not a switch, so where each player stood stays recoverable testimony.</li>
+
+  <li><strong>The dark phase.</strong> Ability gating flips: knife and sabotage come live, investigation goes dead. Ending the outage requires simultaneous inputs at physically separated stations, so the group must split and argue about who goes where. Civilians are not spectators — hiding, barricading, holding a light and listening are real verbs. See <a class="x" data-go="cycle/dark" href="#cycle/dark">the dark phase</a>.</li>
+
+  <li><strong>A kill occurs.</strong> The killer must physically approach and use the knife; no menu, no ranged resolve. The strike opens a commitment window — locked animation, vulnerable, identifiable if lit. Repeat kills inside one outage are limited by <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating cost rather than a flat cooldown</a>, targeting one to two per outage.</li>
+
+  <li><strong>The bleed-out window, and the finisher.</strong> The victim is downed on a timer, not dead, and keeps agency: crawling, screaming, aiming a light, marking a surface. The killer makes the round's sharpest decision — walk away clean and risk a rescue, or finish now and pay in information: a directional sound, a brief flash, blood that persists into the light. Either outcome writes something into the world for the light to read. The <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleed-out race</a> is the game's most important number.</li>
+
+  <li><strong>Restoration.</strong> The outage ends when the separated stations receive their simultaneous inputs. Because power is off while that happens, the huddle-breaking act is unavoidably a dark-phase act. Restoration draws down <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge</a>, so every outage survived costs the town some of what it needs to win.</li>
+
+  <li><strong>The light phase and its forensic work.</strong> Offensive abilities go dead, investigation comes live. Players read blood trails, open doors, the timing of the outage against who was seen leaving, and each other's accounts of a silhouette — material that stays partial and contestable, as set out under <a class="x" data-go="systems/evidence" href="#systems/evidence">evidence</a>. Restoration labour runs alongside as everyone's cover action.</li>
+
+  <li><strong>Calling a vote, and paying for it.</strong> Calling a vote turns the lights on and draws finite charge, so the town must argue whether an accusation is worth the power. Design against the corollary: a vote called in darkness is also an emergency floodlight, a panic button that ends an outage at a price. See <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">the cost of a vote</a>.</li>
+
+  <li><strong>The vote itself.</strong> Voting is physical and positional: players commit by moving, standing behind the accused or onto a marked floor. Hesitation and last-second switching are visible social information. There is no tiebreaker role — a tie means the power was wasted.</li>
+
+  <li><strong>Elimination and win check.</strong> The accused is removed, or nobody is, and the match evaluates its win conditions. If none resolves, control returns to step 3 with the state below carried forward.</li>
+</ol>
+
+<h2 id="lp-transitions">Phase transitions</h2>
+
+<p>Each row names what opens a phase and, separately, what closes it. Where two terminators are listed, either fires.</p>
+
+<table>
+  <tr><th>Phase</th><th>Opened by</th><th>Closed by</th><th>Carried in</th></tr>
+  <tr><td>Match start</td><td>Lobby countdown completes</td><td>Roles assigned and revealed</td><td>Starting generator charge; assembled outfits</td></tr>
+  <tr><td>Light (opening)</td><td>Role reveal ends</td><td>First outage begins</td><td>Nothing yet</td></tr>
+  <tr><td>Dark (outage)</td><td>Base cycle rollover, or killer-triggered outage at a traceable cost</td><td>Restoration completes; or a vote is called and forces the lights on</td><td>Generator charge; unresolved evidence; any bleed-out already running</td></tr>
+  <tr><td>Light (working)</td><td>Restoration completes</td><td>Next outage begins</td><td>Bleed-out timers still counting; blood and physical traces; spent charge; kill-escalation counter reset to zero</td></tr>
+  <tr><td>Vote (lit)</td><td>A player calls a vote and pays charge</td><td>Tally resolves, including a tie</td><td>Reduced charge; the accusation and its supporting testimony</td></tr>
+  <tr><td>Elimination</td><td>Tally resolves with a majority</td><td>Win check completes</td><td>One fewer living player; whatever the round learns from the removal</td></tr>
+</table>
+
+<h2 id="lp-carry">What crosses the boundary</h2>
+
+<p>Three things persist across phase changes; they are why the loop reads as one continuous match rather than a series of rounds. The first is <strong>bleed-out timers</strong>. A player struck five seconds before restoration keeps bleeding into the light; power returning does not heal them, and a medic arriving in the light races the same clock. That produces the round's best moments — the lights coming up on a body still saveable, with everyone able to see everyone.</p>
+
+<p>The second is <strong>physical evidence</strong>: blood, trails, marks left by a downed player, open doors — world state written during the dark and read during the light, never cleaned up at a boundary. The third is <strong>generator charge</strong>, the only resource spanning the whole match. Restoration spends it, holding lights on spends it, calling votes spends it, and it never refills.</p>
+
+<p>One thing explicitly does <em>not</em> carry: the kill-escalation counter is scoped to a single outage and resets when power returns, so the killer's first kill of a new outage is quiet again. When several of these land on one tick, the precedence is:</p>
+
+<pre class="code"><code>-- evaluated once per tick, in this order
+if bleedOutExpired(victim) then applyDeath(victim) end  -- death resolves first
+if restorationInputsComplete() then endOutage() end     -- then the phase flips
+if voteCalled() then forceLightsOn(); spendCharge() end
+evaluateWinConditions()                                 -- always last
+</code></pre>
+
+<p>Death before phase flip means a victim who bleeds out as power returns is dead, not saved by the transition: a boundary must never be a free rescue, or holding the last station becomes a healing item.</p>
+
+<h2 id="lp-tuning">Durations that are not decided</h2>
+
+<p>Most of this loop's numbers are open. Each below is a tunable with a named thing it is tuned against, not a value waiting to be typed in.</p>
+
+<p><span class="sig">bleedOutSeconds: number — tuned against how long a medic takes to cross the map</span> Too long and walking away is always correct; too short and finishing is pointless. Prototype it before anything else.</p>
+
+<p><span class="sig">outageInterval: number — tuned so the town can argue assignments before the lights fail</span> Long enough for the split-up argument; short enough that light is not a lobby.</p>
+
+<p><span class="sig">killerTriggerCost: cost — tuned so an early outage is readable, not free</span> Whether outages are killer-triggered, cycle-based with killer influence, or both is itself undecided.</p>
+
+<p><span class="sig">votesPerMatch: derived — starting charge divided by vote cost, never a constant</span> This decides whether the vote is a tool or a formality.</p>
+
+<div class="note warn"><span class="t">Watch out</span><p>Round length, player count and outages per match are unfixed and not independent. Fix player count first, then kills per outage, then derive the escalation curve; see <a class="x" data-go="reference/open" href="#reference/open">the open questions</a>.</p></div>
+
+<div class="note warn"><span class="t">Watch out</span><p>Two boundary rules remain unresolved. Whether a restoration station accepts input in the light phase or only banks progress toward full restoration is open — the constraint is that light must contain real work for everyone while dark keeps the huddle-breaking simultaneous act. And whether an eliminated player's role is revealed matters more here than elsewhere: without nameplates, a reveal is the only free identification the match ever hands out.</p></div>
+
+<h2 id="lp-ending">How the loop ends</h2>
+
+<p>The loop terminates on a win check, evaluated after every elimination and continuously against the generator. The town wins by restoring power and surviving to full restoration. The killer wins at parity <em>or</em> by running the generator to zero — a condition tied to darkness rather than body count, which keeps power load-bearing to the end. Exact thresholds are open.</p>
+
+<p>The practical consequence is that a stalling killer needs no anti-stall rule: one who never kills still wins if the town burns its charge on lights and votes. MAFIA solves the same stalemate with a stick — two consecutive killless nights automatically eliminate the Mafia member with the fewest kills.<sup class="ref"><a href="#lp-note-3">[3]</a></sup> Outage needs no such rule, because here doing nothing already costs both sides something.</p>
+
+<h2 id="lp-references">References</h2>
+<ol class="references">
+  <li id="lp-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lp-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lp-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

@@ -1,0 +1,94 @@
+<p class="eyebrow">REFERENCE · WHAT IS STILL UNDECIDED</p>
+<h1>Open questions</h1>
+<p class="kicker">An honest ledger of what the design has not settled, what each answer costs in both directions, and the observable that would decide it.</p>
+
+<ul class="toc">
+  <li><a href="#op-status">Status ledger</a></li>
+  <li><a href="#op-bleedout">Bleed-out versus traversal</a></li>
+  <li><a href="#op-outage">Who triggers the outage</a></li>
+  <li><a href="#op-votes">Votes per match</a></li>
+  <li><a href="#op-kills">Kills per outage</a></li>
+  <li><a href="#op-ballot">The anonymous ballot</a></li>
+  <li><a href="#op-shape">Round shape</a></li>
+  <li><a href="#op-rigs">R6 versus R15</a></li>
+  <li><a href="#op-order">Prototype order</a></li>
+</ul>
+
+<p>Everywhere else this document speaks in the voice of a settled decision. Here it does not: a specification that resolves its own unknowns to sound finished hides the questions a prototype exists to answer. A lean below is not a decision.</p>
+
+<h2 id="op-status">Status ledger</h2>
+
+<p>Maintain this as decisions land: move each resolved answer to the page that owns the mechanic, leaving a line here recording what settled it.</p>
+
+<table>
+  <tr><th>Question</th><th>Current lean</th><th>What resolves it</th></tr>
+  <tr><td>Bleed-out duration versus medic traversal</td><td>None — prototype it</td><td>Rescue rate, and whether the killer ever chooses both options</td></tr>
+  <tr><td>Outage trigger: cycle, killer, or both</td><td>Both — cycle with killer influence</td><td>Share of outages beginning off-cycle; whether timing is ever cited in testimony</td></tr>
+  <tr><td>Cost of triggering an outage early</td><td>Traceable, not free</td><td>Whether the trace is legible enough to argue about</td></tr>
+  <tr><td>Votes a match's generator charge buys</td><td>Few — scarcity is the point</td><td>Votes used versus available; whether a vote is ever declined on price</td></tr>
+  <tr><td>Kills per outage across player counts</td><td>1–2 as the target</td><td>Time-to-parity against time-to-restoration at each count</td></tr>
+  <tr><td>Win thresholds (parity, generator-zero)</td><td>Both live; numbers open</td><td>Which condition ends matches, and in what proportion</td></tr>
+  <tr><td>Anonymous ballot</td><td>A mode, not the default</td><td>Whether positional voting produces real post-vote testimony</td></tr>
+  <tr><td>Round length, player count, outages per match</td><td>One question, not three</td><td>The headcount floor at which restoration still forces a split</td></tr>
+  <tr><td>R6 versus R15</td><td>None — decide early</td><td>Silhouette identification accuracy at distance, in low light</td></tr>
+</table>
+
+<h2 id="op-bleedout">Bleed-out duration versus medic traversal time</h2>
+
+<p>The most important open number in the game, and it is discovered rather than chosen. A struck victim bleeds out while the killer decides whether to walk away clean or finish now and pay in information; see <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">the bleed-out race</a>. Too long and walking away is always correct, and the finisher is a button nobody presses. Too short and rescue is a fantasy.</p>
+
+<p>The observable is a distribution of choices, not a number: both options must appear in play. If the killer finishes nearly every time the timer is too kind to rescuers; if rescues routinely land, the knife means nothing. It depends on map scale, medic speed, and whether the medic knows where to go — a function of the victim's screaming and dropped light. The competitor's is a fixed ten seconds.<sup class="ref"><a href="#op-note-1">[1]</a></sup></p>
+
+<h2 id="op-outage">Whether outages are killer-triggered, cycle-based, or both</h2>
+
+<p>The direction is settled: a base cycle the killer can influence, never a pure schedule, which makes the killer a passenger. Open is the shape and the price. Pulling one forward produces the "that blackout came too soon after he walked off" testimony the evidence layer wants; holding one open hands the town a clean read that someone is at the breakers. Both may exist, at different costs.</p>
+
+<p>The cost can be paid in generator charge, drawing on the pool <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">restoration and voting consume</a>, or in a trace at the point of interference. Too cheap and the cycle is decorative; too expensive and the killer stops using it, which is the rejected schedule by the back door. Watch the fraction of outages beginning off-cycle, and whether anyone ever argues about the timing of the last one; if nobody does, the trace is illegible.</p>
+
+<h2 id="op-votes">How many votes a match's generator charge buys</h2>
+
+<p>Calling a vote turns the lights on and draws finite charge, which is <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">what makes it cost something</a>. The budget cannot be set independently of the win conditions, because the killer wins at parity <em>or</em> by running the generator to zero — every vote is a step toward one of them. Grant too many and the price is notional, a click-vote with a progress bar. Grant too few and the town never dares accuse, and matches resolve on the power race alone. The observable is whether a vote is ever declined on price: if nobody argues that an accusation is not worth the charge, the cost is invisible.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Vote budget and the generator-zero threshold are one tuning problem. Fix either alone and you get a town that cannot afford to play the social game, or a killer whose second win condition never fires.</p></div>
+
+<h2 id="op-kills">Kills per outage at various player counts</h2>
+
+<p>The target is one to two kills per outage, with the <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating cost curve</a> derived from that target rather than the reverse. Open is whether the target holds constant as headcount changes. Hold it constant and a twenty-player round needs twice the outages of a ten-player one, stretching the match past the point the audience stays. Scale it with headcount and the dark phase gets bloodier, moving the curve too — "expensive" is relative to how many bodies there are to hide among.</p>
+
+<p>The observable is the two clocks: time-to-parity against time-to-full-restoration, measured at every supported count. They should finish close together across the range; if one always wins at high counts and the other at low ones, either the kill target or the restoration cost is wrong there. The competitor sidesteps this by capping the night at one kill.<sup class="ref"><a href="#op-note-1">[1]</a></sup> Their curve is flat by construction; ours pays for a better dark phase.</p>
+
+<h2 id="op-ballot">Whether the anonymous ballot becomes a mode</h2>
+
+<p>The default vote is physical and positional: players vote with their feet, and hesitation, drift and last-second switching are visible social information. The variant is an anonymous ballot cast in darkness, tally revealed but not the voters. It protects the quiet player and the investigator who would be killed for speaking first, and denies the killer a free read of the room — while deleting exactly what the positional design exists to create.</p>
+
+<p>The observable is whether that positional read lands at all. If post-vote discussion regularly contains sentences like "you moved when he moved," anonymity costs a great deal and belongs behind a mode toggle at most. If nobody ever cites what they saw during a vote, the positional layer is theoretical and anonymity is cheap.</p>
+
+<h2 id="op-shape">Round length, player count, and outages per match</h2>
+
+<p>One question with three faces: player count sets how many bodies can staff separated stations, which sets how long restoration takes, which sets how many outages fit a match. The urgent face is the floor: below some headcount, restoration stops requiring a split, the huddle stops losing, and <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">the core inversion</a> quietly stops working. That floor is directly measurable — the smallest count at which a group staying together cannot finish the objective.</p>
+
+<p>The ceiling is patience. The competitor averages roughly a twelve-minute session.<sup class="ref"><a href="#op-note-2">[2]</a></sup> Outage's light phase is work, not a discussion timer, so it cannot be sixty seconds — but a long one multiplied by many outages outlives the audience. More outages makes the design forgiving: evidence accumulates and one bad read is survivable. Fewer makes each outage decisive and every mistake terminal.</p>
+
+<h2 id="op-rigs">R6 versus R15</h2>
+
+<p>Current rigs are R6. The competitor forces R15 and inherits working layered clothing and the full accessory catalogue.<sup class="ref"><a href="#op-note-2">[2]</a></sup> This is not a technical preference: the avatar is <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">the identity system</a>, so the rig decides how much identity vocabulary the game has. R6 cannot wear layered items, capping how many distinguishable outfits exist — and a small wardrobe makes two players in similar clothing the default rather than the rare, interesting event the design wants.</p>
+
+<p>The case for staying is not only sunk cost. Blocky, high-contrast silhouettes may survive a one-frame flash better than a detailed R15 in subtle layered clothing: R6 may read better in the dark and worse in the wardrobe. The observable is a cheap recognition test: one outfit set per rig, a briefly lit glimpse of a moving figure at three distances, measuring identification and — more tellingly — misidentification rates.</p>
+
+<div class="note"><span class="t">Note</span><p>Decide early, but know what it gates: content production and wardrobe design, not the prototype below, which runs on placeholder art and does not care what shape the capsules are.</p></div>
+
+<h2 id="op-order">Prototype order</h2>
+
+<p>Build the bleed-out race first. One map, placeholder art, three behaviours — a killer with a knife, a downed player who can crawl and scream and drop a light, and a medic who has to get there. No roster, no voting, no evidence layer. Turn nameplates off from the first build: it costs nothing and changes the race completely, because the medic must find a body rather than a name.</p>
+
+<p>Everything else is tuning laid on top of that race. The escalation curve prices a second kill against the odds of a rescue landing behind you. The evidence layer exists because the killer chose to walk away or to finish, and the vote is an argument about what people saw while the race ran. If a knife, a timer and a sprint are not tense with placeholder cubes, no amount of role design rescues it — a roster built over a slack race does not fix the race, it upholsters it.</p>
+
+<p>Second, restoration under darkness: separated stations, simultaneous inputs, a real reason the group must split. Second rather than first because it is the strongest idea in the design and deserves early evidence; second rather than third because it retunes the first. Restoration changes traversal distances, pulls the medic out of position, and decides how many bodies a station needs — all of which move the bleed-out number. Do not freeze <code>bleedOutSeconds</code> before it exists.</p>
+
+<p>Third, the escalating kill cost and the partial evidence it generates. Third because it is tuning of a working race, and means nothing until the killer has somewhere to be and someone to isolate. Voting and the roster come fourth and fifth — cheap to iterate, dependent on everything above, and the most tempting to build first. Resist that.</p>
+
+<h2 id="op-references">References</h2>
+<ol class="references">
+  <li id="op-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="op-note-2"><a class="ext" href="https://www.roblox.com/games/113232329524315/MAFIA">"MAFIA"</a>. Roblox. TOPLINE STUDIOS INC. Retrieved August 2026.</li>
+</ol>

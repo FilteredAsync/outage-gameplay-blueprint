@@ -1,0 +1,169 @@
+<p class="eyebrow">SYSTEMS · IDENTITY AND LIGHT</p>
+<h1>Identity &amp; light</h1>
+<p class="kicker">Nobody wears a name, and only some people carry a light — two systems that are only interesting because they are the same system.</p>
+
+<ul class="toc">
+  <li><a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">No nameplates</a></li>
+  <li><a class="x" data-go="systems/identity//id-avatar" href="#systems/identity//id-avatar">The avatar is the signal</a></li>
+  <li><a class="x" data-go="systems/identity//id-wardrobe" href="#systems/identity//id-wardrobe">What this demands of the wardrobe</a></li>
+  <li><a class="x" data-go="systems/identity//id-disguise" href="#systems/identity//id-disguise">Disguise, honestly framed</a></li>
+  <li><a class="x" data-go="systems/identity//id-light" href="#systems/identity//id-light">Light is scarce and directional</a></li>
+  <li><a class="x" data-go="systems/identity//id-rig" href="#systems/identity//id-rig">R6 versus R15</a></li>
+</ul>
+
+<h2 id="id-nameplates">No nameplates</h2>
+
+<p>Nothing renders above anybody's head. No username, no health bar, no team colour, no hover outline,
+no reticle that resolves to a name. Identity is inferred, never displayed, and inferred from four
+channels only: <strong>silhouette</strong>, <strong>clothing</strong>, <strong>voice or text</strong>,
+and <strong>behaviour</strong>.</p>
+
+<p>This is the mechanical precondition for almost everything else in the design. It is what makes
+<a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">a crowd the best place to kill</a>
+rather than the safest place to stand: six bodies in a dark corridor are six bodies, not six labels.
+It is what makes <a class="x" data-go="systems/evidence" href="#systems/evidence">evidence partial</a> — a
+silhouette crossing a doorway is genuinely ambiguous, so testimony about it is worth arguing over.
+And it is a filter on the rebuilt roster: any ability whose value is <em>certain
+identification</em> evaporates once nameplates come off, which is why the
+<a class="x" data-go="roles/framework" href="#roles/framework">role framework</a> audits for exactly that.</p>
+
+<p>The second-order effect matters as much as the first. Without nameplates, <em>claims about identity
+become claims</em>. "I was with Ash at the east stair the whole outage" is not a fact the client can
+verify; it is testimony, and honest, mistaken and lying testimony are hard to tell apart. A player who
+says "I'm the one in the red jacket, don't stab me" has volunteered a description someone else can
+wear. This is the raw material the light phase spends its time processing.</p>
+
+<p>For contrast: in MAFIA, player names render above heads — observed in play — which makes the shooter
+obvious to anyone who sees the attack. Their night is dark, but identification inside it is free. Ours
+is the mechanic being taken away.</p>
+
+<h2 id="id-avatar">The avatar is the identity signal</h2>
+
+<p>The dressing room and the live item catalogue already built for the lobby are not decoration any
+more. They are the recognition system. When a player says <strong>"it was someone in the red
+jacket,"</strong> that sentence is the game's entire identification layer working as intended: specific
+enough to accuse, loose enough to be wrong.</p>
+
+<p>Promoting the wardrobe from cosmetic to mechanical changes what an outfit is <em>for</em>. Dressing
+distinctively buys legibility, and legibility cuts both ways. A player in a bright, unusual coat can be
+vouched for — three people can honestly place them at the generator — but can also be tracked across
+the map by anyone who glimpses them once, and picked out of a crowd at range. A player in the drabbest
+available grey is nearly untrackable and correspondingly unalibiable: nobody can confirm where they
+were, because nobody could tell it was them. There is no correct answer, which is what makes the
+dressing room a decision rather than a menu — and one committed before roles are assigned. You are
+picking a level of visibility, not a strategy.</p>
+
+<h2 id="id-wardrobe">What this demands of the wardrobe</h2>
+
+<p>If clothing is the identification mechanism, the catalogue acquires design requirements it never had
+as pure cosmetics.</p>
+
+<ul>
+  <li><strong>Distinguishable in silhouette.</strong> Recognition at distance and in motion happens on
+  outline before it happens on detail. Items need shape — a hood, a long coat, a bulky pack, a hat with
+  a brim — not just a printed texture that vanishes past twenty studs.</li>
+  <li><strong>Distinguishable in low light.</strong> Colour is the first channel to fail as light drops;
+  value and shape are the last. An outfit that is unmistakable in the lobby and reads as an
+  undifferentiated black mass in a corridor is a broken item, however good the shop tile looks. Palettes
+  matter <em>mechanically</em>, and the catalogue needs a legibility pass run under dark-phase lighting
+  rather than lobby lighting.</li>
+  <li><strong>Collisions are content.</strong> Two players in near-identical outfits is a
+  <em>gameplay event</em>, not a bug to patch out with forced palette assignment — mistaken identity is
+  the best thing that can happen to a discussion. Nothing should de-duplicate outfits at round start or
+  warn anyone that a collision exists.</li>
+</ul>
+
+<p>One constraint follows from the thesis and is worth stating as a proposal rather than a settled
+decision: the catalogue needs a <strong>legibility floor</strong>. Once clothing identifies you, a
+maximally dark, shapeless outfit is a stealth item and selling it is selling an advantage. The fix is
+not to ban dark clothing — the dark is the setting — but to guarantee every item carries some readable
+shape or value break, so being hard to identify stays a matter of degree rather than a purchasable
+binary.</p>
+
+<h2 id="id-disguise">Disguise, honestly framed</h2>
+
+<p>Dressing like someone else is available to everyone, for free, at all times, and needs no ability to
+enable it: a player who notices that the loudest accuser wears a green cap can turn up in a green cap
+next round. Whether a deliberate disguise <em>verb</em> exists — copying another player's look
+mid-match, at a cost — belongs to the
+<a class="x" data-go="roles/framework" href="#roles/framework">roster rebuild</a>, and like every other
+ability it would have to pass the cover-action test.</p>
+
+<p>MAFIA already replaces the Roblox avatar: players select a disguise, a character model bought with
+soft currency, and recent versions render the chosen disguise in the first-person viewmodel.<sup class="ref"><a href="#id-note-1">[1]</a></sup>
+"You do not play as your own avatar" is therefore not a novel idea and should not be sold as one. Two
+differences are real. Theirs is <strong>shop inventory</strong> — a finite set of authored models,
+bought — where ours is <strong>player-assembled</strong> from a catalogue, so the space of possible
+appearances is combinatorial and nobody can enumerate it. And because their game renders nameplates,
+their disguise sits underneath a label that already tells you who you are looking at. That is the whole
+difference: theirs is a costume, ours is the identification mechanism, and impersonating someone is
+consequently an attack on testimony rather than a skin.</p>
+
+<h2 id="id-light">Light is scarce and directional</h2>
+
+<p>Not everyone has a flashlight. Light sources are limited, aimed, positional and occludable — a cone
+in the world whose source other people can see, not a screen-space brightening only the holder
+experiences. The consequence is a single clean trade:</p>
+
+<p><strong>Carrying light means seeing but being seen and identified. Being dark means being anonymous
+but blind.</strong></p>
+
+<p>This is self-balancing in a way that needs no artificial limiter, because the resource it spends is
+the same resource it produces. Light is the only way to gather identity evidence, and switching it on
+converts you into identity evidence: the player who lights the corridor learns who is in it and
+simultaneously tells everyone in it where they are standing and what they are wearing. A killer's
+<a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">commitment window</a>
+is only damning if somebody is holding a beam on it — so the beam-holder is both the person best placed
+to convict the killer and the person the killer most wants to reach. No cooldown is needed to keep that
+honest.</p>
+
+<p>It interacts hardest with grouping, which is where the design wants pressure. A group needs light to
+stay a group; without it, coordination collapses into people bumping into each other and losing track
+of who joined. But a lit group is a beacon, and the town's actual
+objective requires it to <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">split up anyway</a>.
+So light gets rationed as a social decision: who takes the torch to the east station, who goes dark,
+who holds position at the junction. Holding lights on also draws
+<a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge</a>, so
+the group that insists on staying lit is spending the same pool that restoration and
+<a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">voting</a> draw
+from. Light discipline becomes a real skill, and a
+<a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleeding player</a>
+deciding whether to aim or drop a lamp is choosing between a beacon for the medic and a beacon for the
+killer.</p>
+
+<p>Darkness is not new territory. MAFIA hands <em>every</em> player a flashlight for the night
+phase,<sup class="ref"><a href="#id-note-2">[2]</a></sup> and contests it with purchased perks: the
+Mafia's EMP Device kills every flashlight on the map twice per night with a five-second reactivation
+window, and the Town answers with Adapted Eyesight, which grants 2.5 seconds of vision in
+darkness.<sup class="ref"><a href="#id-note-3">[3]</a></sup> Their muzzle flash is already a positional,
+occludable world light rather than a broadcast screen effect, and a Silencer perk removes it and caps
+gunshot audio at eighty studs<sup class="ref"><a href="#id-note-3">[3]</a></sup> — good prior art, worth
+acknowledging. The difference here is <strong>centrality, not invention</strong>: there, darkness is a
+timed, purchasable tactical state layered over a lit game in which everyone can see and everyone is
+labelled. In Outage it is the default condition of the world, light is the scarce thing, and both
+factions organise around who is holding it.</p>
+
+<h2 id="id-rig">R6 versus R15</h2>
+
+<p>Everything above assumes outfits can be made to differ in outline. That assumption is currently
+unfunded.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Outage runs <strong>R6</strong> rigs. R6 cannot
+wear layered clothing, which removes most of the modern catalogue's shape-bearing items and leaves
+appearance carried largely by flat torso and limb textures plus a thin accessory set — exactly the
+constraint that hurts most now that silhouette is a mechanic. MAFIA forces R15 (<code>universeAvatarType</code>
+is <code>MorphToR15</code>)<sup class="ref"><a href="#id-note-4">[4]</a></sup> and therefore gets working
+layered clothing and the full accessory catalogue — worth noting even though their nameplates make the
+payoff cosmetic. Switching costs animation work, touches rig-dependent code, and disturbs the dressing
+room and market already shipped; staying on R6 keeps a blockier, arguably clearer long-range outline
+and cheaper animation, but caps how many visually distinct people can be in one round.
+<strong>This decision gates the wardrobe work, so it has to be made before the catalogue is audited for
+legibility, not after.</strong></p></div>
+
+<h2 id="id-references">References</h2>
+<ol class="references">
+  <li id="id-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="id-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="id-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="id-note-4"><a class="ext" href="https://www.roblox.com/games/113232329524315/MAFIA">"MAFIA"</a>. Roblox. TOPLINE STUDIOS INC. Retrieved August 2026.</li>
+</ol>

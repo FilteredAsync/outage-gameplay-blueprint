@@ -1,0 +1,152 @@
+<p class="eyebrow">THE CYCLE · POWER ON</p>
+<h1>Light phase</h1>
+<p class="kicker">When the lights come back the round does not pause for a discussion timer — it starts working, and enough of that work is shared that acting in the light no longer names you.</p>
+
+<ul class="toc">
+  <li><a class="x" data-go="cycle/light//lt-work" href="#cycle/light//lt-work">The day is not a timer</a></li>
+  <li><a class="x" data-go="cycle/light//lt-three" href="#cycle/light//lt-three">Three jobs at once</a></li>
+  <li><a class="x" data-go="cycle/light//lt-cover" href="#cycle/light//lt-cover">Cover actions</a></li>
+  <li><a class="x" data-go="cycle/light//lt-killer" href="#cycle/light//lt-killer">The killer in the light</a></li>
+  <li><a class="x" data-go="cycle/light//lt-transition" href="#cycle/light//lt-transition">The lights going out</a></li>
+</ul>
+
+<h2 id="lt-work">The day is not a timer</h2>
+
+<p>The most instructive thing about the genre leader is how little happens in its day. MAFIA opens a round
+with a first day phase of fifteen seconds — a setup window for choosing perks rather than a conversation —
+and thereafter runs a fixed sequence of sixty seconds of discussion in one global text channel, thirty
+seconds of voting with an explicit skip, and a ten-second grace period before night returns.<sup class="ref"><a href="#lt-note-1">[1]</a></sup>
+That is roughly a hundred seconds per cycle in which the world is inert. Nothing is repaired, nothing is
+contested in space; players type, click a name, and wait. The night, meanwhile, runs
+up to ninety seconds but collapses to fifteen the instant an attack connects.<sup class="ref"><a href="#lt-note-2">[2]</a></sup>
+The result is a game whose lit phase is long and empty and whose dark phase is short and full.</p>
+
+<p>Outage inverts the weighting. The light phase is <em>work</em>, because the town's win condition lives
+in it: power is restored by <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">spending
+and rebuilding a finite generator charge</a>, and restoration requires simultaneous inputs at physically
+separated stations. That single requirement is what turns the lit phase from a chat window into a
+logistics problem, and it is the mechanism behind
+<a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">the core inversion</a>:
+a town that will not split up fails on its own terms. Nobody punishes the huddle. The huddle simply does
+not restore anything, and the match runs down toward the dark.</p>
+
+<h2 id="lt-three">Three jobs at once</h2>
+
+<p>Three activities run concurrently in the light, and no player is expected to do only one of them.</p>
+
+<p><strong>Forensics</strong> is the reading of what the dark phase left behind. Blood that persisted past
+the outage because a killer chose to finish rather than walk away, a scream whose direction somebody
+remembers, a door standing open that was closed, a station left half-completed by whoever was working it
+when the knife arrived. This is deliberately <em>not</em> pitched as a novelty. MAFIA already ships a
+forensic investigator: their Detective has night vision and up to three scans per night, a scan on a
+footprint identifies its owner and draws an arrow to that player's current position, and handprints are
+readable on doors, lockers and closets.<sup class="ref"><a href="#lt-note-3">[3]</a></sup> The evil side
+buys an eraser for it — a perk that removes prints and handprints and makes corpses unreportable.<sup class="ref"><a href="#lt-note-4">[4]</a></sup>
+Evidence-based investigation is well-developed prior art. The difference in Outage is what a clue resolves
+to. Their scan returns a name and a live position: an answer. Outage's evidence returns a description — a
+direction, a build, a colour, a time — and because there are
+<a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a>,
+a description has to be argued into a person. The clue is the beginning of the conversation, not the end
+of it. <a class="x" data-go="systems/evidence" href="#systems/evidence">Evidence and testimony</a> covers
+the specific traces and their half-lives.</p>
+
+<p><strong>Restoration</strong> is the bulk activity by headcount and the reason the phase exists. Stations
+sit apart from one another by design, and holding several of them at once takes more bodies than any group
+that wants to stay in eyeline can supply. The argument about who goes where is not overhead — it is the
+social content of the phase, and it produces the exact record the next light phase will litigate: who
+volunteered for the far station, who insisted on staying central, who was supposedly at a station that
+never came online.</p>
+
+<p><strong>Discussion</strong> runs across the top of both. Because it happens while people are walking to
+and working at separated stations rather than seated in one room, it is fragmentary by construction —
+which suits testimony that is itself partial. This is a real structural divergence: MAFIA's maps are built
+around a central voting area with sitting animations, a place the whole lobby physically converges on to
+talk and vote.<sup class="ref"><a href="#lt-note-5">[5]</a></sup> Outage has no such room, because a room
+everyone stands in is a room where nothing gets repaired. Voting is instead
+<a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">a costed interruption</a>
+of the work, not the destination the work leads to.</p>
+
+<h2 id="lt-cover">Cover actions</h2>
+
+<p>Here is the trap that kills naive phase-gating. If the investigator is the only role with something to
+do while the lights are on, then <em>doing something while the lights are on</em> is a role reveal.
+Watching who kneels beside a bloodstain is cheaper than any deduction, and the killer's light phase
+degenerates into surveillance of who behaves unusually. A design that gates abilities by phase must
+therefore supply every player with a plausible reason to be doing a deliberate-looking thing in the light.
+Restoration is that supply. Because the town's objective already requires most of the lobby to be kneeling
+at panels, hauling components and holding stations across the map, the investigator kneeling at a stain is
+one more crouched figure in a map full of crouched figures.</p>
+
+<p>A cover action has to pass three tests.</p>
+
+<table>
+  <tr><th>Test</th><th>Requirement</th><th>Failure mode if missed</th></tr>
+  <tr><td>Indistinguishable at distance</td><td>The animation, posture, duration and audio of the role's real action must read the same as ordinary restoration work from across a room.</td><td>Observers learn one silhouette and the role is public by the second light phase.</td></tr>
+  <tr><td>Genuinely useful</td><td>The cover work must advance restoration, so that a player who does it all match is playing correctly rather than pretending.</td><td>Players stop bothering with fake work, and only the roles that must act still act — the reveal returns by another door.</td></tr>
+  <tr><td>Interruptible</td><td>Any light-phase action must be abandonable mid-way, at partial credit, without a penalty that reads as suspicious.</td><td>An uninterruptible channel strands players when the lights die, and inability to respond to a scream becomes an accusation.</td></tr>
+</table>
+
+<p>The practical authoring rule follows from the first test: a light-phase role ability should be built as a
+variant of a restoration interaction rather than as its own bespoke verb. Same station, same crouch, same
+timer bar, different outcome for the player performing it. The observer at distance sees work. The player
+performing it sees a result nobody else can see, which is where the asymmetry belongs — inside the role,
+not in the animation. The same test is applied across the whole roster in
+<a class="x" data-go="roles/framework" href="#roles/framework">the role framework</a>.</p>
+
+<p class="meta"><span class="sig">restorationStations: number — at least one more than the largest group the town can hold together</span></p>
+
+<h2 id="lt-killer">The killer in the light</h2>
+
+<p>Offensive abilities are dead while the power is on, which is a constraint rather than a holiday. The
+killer has four things to do, and all four are better play than typing.</p>
+
+<p><strong>Alibi construction.</strong> Because evidence is partial and identity is inferred, an alibi is a
+social object rather than a system state — nothing certifies it. Being seen working a station does not
+prove innocence, but being unaccounted for during the outage is the cheapest suspicion in the game, so the
+killer wants witnesses to a position, ideally one that was plausibly far from where the body turned up.
+The corollary is that the killer must plan the alibi <em>before</em> the kill: which station will he claim,
+and can he reach it.</p>
+
+<p><strong>Positioning for the next outage.</strong> Restoration stations are known, separated, and staffed
+by people who announced they would be there. Choosing which station to work in the light is choosing whom
+you will be standing next to when the lights die, and how far help will be from that person. This is the
+same manufactured isolation the dark phase runs on, arranged in advance and in full view.</p>
+
+<p><strong>Sabotaging repairs.</strong> The killer's win condition is not only bodies — running the
+generator down is a route to victory, so slowing restoration is directly scoring. Light-phase sabotage
+follows the same principle as an early outage: it is available, and it is <em>traceable</em>. A station
+that loses progress tells the town that someone touched it, roughly when, and therefore roughly who could
+have. The related move is cheaper and entirely legal: argue for a vote. Every vote burns charge the town
+needed for restoration, so a killer who sounds like the most concerned person in the lobby is draining the
+generator with the town's own consent.</p>
+
+<p><strong>Being seen doing something innocuous.</strong> The strongest play in the phase, and the one the
+cover-action rules exist to make possible. If restoration work is indistinguishable at distance, then the
+killer performing restoration work is indistinguishable from everyone else performing it — including from
+the investigator quietly reading the room he killed in. Cover cuts both ways by design; a system that only
+hides the town would be an interrogation, not a deduction game.</p>
+
+<h2 id="lt-transition">The lights going out</h2>
+
+<p>The handover is where the phase pays off. MAFIA uses a transition window between night and discussion
+rather than a hard cut.<sup class="ref"><a href="#lt-note-2">[2]</a></sup> Outage's dangerous transition
+runs the other way: light into dark, at the moment when the town is — by the design's own insistence —
+scattered across separated stations, mid-task, several rooms from anybody who could help. That is not a
+flaw in the restoration requirement. It is the price of it, and the reason
+<a class="x" data-go="cycle/dark" href="#cycle/dark">the dark phase</a> has bodies to find.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>How much warning the town gets before an outage is
+undecided, and it is the setting that most directly controls how punishing the transition feels. Zero
+warning makes every station a coin flip; generous warning lets the town regroup and re-creates the huddle.
+The likely answer is a short, unreliable cue — flicker, hum, a gauge — that a killer triggering an outage
+early can suppress or fake at a cost. Round length, light-phase duration and outages per match are all
+open alongside it; see <a class="x" data-go="reference/open" href="#reference/open">open questions</a>.</p></div>
+
+<h2 id="lt-references">References</h2>
+<ol class="references">
+  <li id="lt-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lt-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lt-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Detective">"Detective"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lt-note-4"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="lt-note-5"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Maps">"Maps"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

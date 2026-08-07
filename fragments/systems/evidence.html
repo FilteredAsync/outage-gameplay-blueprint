@@ -1,0 +1,148 @@
+<p class="eyebrow">SYSTEMS · EVIDENCE AND TESTIMONY</p>
+<h1>Evidence &amp; testimony</h1>
+<p class="kicker">Every risk the killer takes in the dark leaves a residue in the light — and no single piece of it is ever enough to convict on its own.</p>
+
+<ul class="toc">
+  <li><a href="#ev-interlock">The interlock</a></li>
+  <li><a href="#ev-catalogue">The evidence catalogue</a></li>
+  <li><a href="#ev-partial">Why partial is the design</a></li>
+  <li><a href="#ev-oracle">Oracle versus reconstruction</a></li>
+  <li><a href="#ev-testimony">Testimony, fabrication, contradiction</a></li>
+  <li><a href="#ev-open">Open questions</a></li>
+</ul>
+
+<h2 id="ev-interlock">The interlock</h2>
+
+<p><strong>The killer's dark-phase risk decisions generate the light-phase clues.</strong> That sentence is the
+load-bearing joint of the whole design. Two phases that merely alternate are two games sharing a lobby: the
+dark is a stealth game, the light is a chat room, and nothing carries across the boundary except a body count.
+The evidence layer is what turns alternation into a loop, because it makes the dark phase <em>author</em> the
+light phase's material.</p>
+
+<p>The transfer runs through choices, not through automatic disclosure. Nothing about a kill is broadcast. What
+reaches the light is the by-product of decisions the killer made under pressure: whether to approach through a
+crowd or wait for a straggler, whether to <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">spend
+generator charge</a> forcing an outage early rather than take the one the cycle was going to give, whether to
+take a second kill in the same outage when the <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">second
+kill is louder than the first</a>, and whether to walk away from a downed victim or
+<a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">finish them now</a> and pay
+in information. A cautious killer leaves almost nothing and kills almost nobody. An efficient killer leaves a
+trail. The evidence system is the pricing mechanism for that trade, and it is the reason the finisher's cost is
+information rather than a stat penalty — a stat penalty is a private number, while information is something the
+table can argue about.</p>
+
+<h2 id="ev-catalogue">The evidence catalogue</h2>
+
+<p>Each evidence type is specified by two properties: what it establishes, and — more importantly — what it
+conspicuously fails to establish. The second column is the design; the first is only the bait.</p>
+
+<table>
+  <tr><th>Evidence</th><th>What it tells you</th><th>What it does not</th></tr>
+  <tr><td>Flash</td><td>A room was lit for a frame, and roughly who was standing in it</td><td>Which of them held the knife, or what happened after the frame</td></tr>
+  <tr><td>Scream</td><td>A direction and a rough distance, timestamped by the phase clock</td><td>Who screamed, and who was standing over them</td></tr>
+  <tr><td>Silhouette</td><td>A build, an outfit, a heading</td><td>An identity — and two players dressed alike collapse it entirely</td></tr>
+  <tr><td>Blood trail</td><td>Where a victim was struck and which way they were dragged or crawled</td><td>Who struck them, or whether the trail ends where the body did</td></tr>
+  <tr><td>Open door</td><td>Someone passed through, and roughly when</td><td>In which direction, and whether they were fleeing or arriving</td></tr>
+  <tr><td>Sabotaged breaker</td><td>The outage was manufactured, not scheduled</td><td>By whom, unless someone was near enough to see the work</td></tr>
+  <tr><td>Suspicious timing</td><td>The lights failed shortly after a specific person walked off alone</td><td>Whether that person caused it or was simply first to leave</td></tr>
+</table>
+
+<p>The pattern repeats deliberately: <strong>direction without identity, presence without action, timing without
+actor.</strong> A scream tells the east wing that something happened in the west wing; it does not tell them who
+was in the west wing, and the killer knows that a scream is survivable if he is already moving. A silhouette
+crossing a doorway is a genuine observation and a genuine dead end, because
+<a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">identity is inferred
+from the avatar</a>, and inference degrades in the dark. A blood trail is the most legible artefact in the game
+and still names nobody. Even the strongest item on the list — a breaker someone visibly tampered with — normally
+arrives as a fact about the world rather than a fact about a player, unless a witness happened to be holding a
+light at the time and is willing to say so.</p>
+
+<p>Timing evidence deserves particular attention because it is the only class with no physical trace at all. If
+outages can be pulled forward at a traceable cost, a match's outage history is itself a record, and "the lights
+went out eleven seconds after you said you were checking the west substation" becomes a real accusation. It is
+also the most abusable class, because a coincidence and a confession look identical in a log, and an innocent
+player who volunteers to work alone is exactly the player the log incriminates.</p>
+
+<h2 id="ev-partial">Why partial is the design</h2>
+
+<p>The temptation in every social-deduction game is to make investigation <em>work</em> — to give the investigator
+a tool that returns an answer, because an answer feels like a reward. That instinct is what hollows the genre
+out. Once a role can produce a fact, the round becomes a logistics problem: keep the fact-producer alive, deliver
+the fact, execute the named player. Everyone else is transport.</p>
+
+<p>Testimony that is real but incomplete is what the genre is actually built on. A witness who says "someone in a
+pale coat came out of the stairwell right before the scream" has said something true, useful, and impossible to
+verify — and that combination is the entire engine. It creates a claim that can be honestly mistaken, honestly
+disputed, or deliberately invented, and it forces the table to weigh the speaker as much as the statement. Every
+other system in Outage inherits that: the vote is worth spending because the evidence is not conclusive, and
+<a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">the vote costs power</a>
+precisely so the table must decide whether a partial account is worth the charge.</p>
+
+<p>None of this survives nameplates. A name floating over a head converts every witness into a sensor with a
+perfect log, and there is nothing to reconstruct because nothing was ever ambiguous. Removing nameplates is
+therefore not an atmospheric choice — it is the precondition for testimony existing at all.</p>
+
+<h2 id="ev-oracle">Oracle versus reconstruction</h2>
+
+<p>Evidence-based investigation is not a novelty, and this document will not pretend otherwise. MAFIA's Detective
+is not an alignment check: it is a forensics role, with night vision and a small number of scans per night, where
+scanning a footprint identifies its owner and draws an arrow to that player's current position. Prints are classed
+as recent or old, and handprints are readable on doors, lockers and closets.<sup class="ref"><a href="#ev-note-1">[1]</a></sup>
+That is a well-built forensic layer, and a mid-2026 rework strengthened it by adding the identify step because the
+role underperformed without it. The counterplay is equally developed: a perk erases footprints and handprints and
+makes corpses unreportable,<sup class="ref"><a href="#ev-note-2">[2]</a></sup> and corpses otherwise persist at the
+kill site to be found.<sup class="ref"><a href="#ev-note-3">[3]</a></sup></p>
+
+<p>The difference is not that one game has clues and the other does not. It is where the clue <em>terminates</em>.
+Their scan terminates in certainty plus a live position arrow — an answer, transferable to the group as fact, and
+not meaningfully arguable once spoken. Outage's evidence terminates in a description, which must be reconciled
+against other descriptions before it means anything. One is an oracle; the other is a reconstruction. Two further
+distinctions are worth stating plainly: their information layer is <em>purchased</em>, assembled from perks bought
+with earned currency,<sup class="ref"><a href="#ev-note-2">[2]</a></sup> whereas Outage keeps information asymmetry
+inside roles; and their identification is free anyway, because player names render above heads (observed in play),
+which makes a silhouette a name. Ours is genuinely ambiguous, which is the only reason describing one is worth
+doing.</p>
+
+<h2 id="ev-testimony">Testimony, fabrication, contradiction</h2>
+
+<p>Evidence enters the social layer as speech, not as an interface element. Nobody is handed a case file. Players
+report what they saw while they are still doing restoration work, which matters, because the
+<a class="x" data-go="cycle/light" href="#cycle/light">light phase is labour</a> rather than a discussion timer and
+the reports arrive mixed into it. Compare a discussion phase that is sixty seconds in a single global text
+channel:<sup class="ref"><a href="#ev-note-4">[4]</a></sup> that format rewards the loudest confident assertion,
+because there is no time to reconcile two careful accounts.</p>
+
+<p>Liars can fabricate testimony precisely because testimony is partial. A false account has the same shape as a
+true one — a direction, a colour, a rough time — and no scan exists to contradict it. This is a feature, not a
+leak: the killer's strongest play is a near-true account, one that reports the real scream from the real direction
+and quietly relocates himself, which means lying well requires having been present and paying attention rather
+than simply typing an accusation. The deduction material is the <strong>contradiction between accounts</strong>:
+two players who claim to have been together but describe different rooms; a player who reports a silhouette in a
+corridor that his own restoration assignment says he could not have seen; an outage blamed on a substation nobody
+else was near.</p>
+
+<p>This is also where the anti-huddle objective pays a second dividend. Because
+<a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">restoration forces the
+town apart</a>, the light phase opens with six genuinely independent accounts from six locations. A huddle produces
+one account repeated six times, which is worthless as evidence and also loses on the timer. The town is pushed
+toward separation by its win condition and rewarded for it with deduction material.</p>
+
+<h2 id="ev-open">Open questions</h2>
+
+<div class="note warn"><span class="t">Watch out</span><p>Three items are genuinely undecided. <strong>Persistence
+and decay</strong> — whether blood, open doors and tampered breakers survive into a second outage, or whether each
+light phase starts clean. Permanent traces accumulate into an unreadable mess; a clean slate each phase makes the
+first outage of a match uniquely safe for the killer. <strong>Whether any role may upgrade partial evidence to
+specific evidence</strong>, and by how much. Some sharpening is probably necessary for an investigative role to
+feel like one, but any tool that returns an identity rebuilds the oracle this page exists to avoid. <strong>The
+communication channel testimony runs on</strong> — voice and text produce very different games here, since a
+description delivered by voice carries a recognisable speaker while a typed one does not. This should be settled
+before the evidence types are tuned, because it changes what "describing a silhouette" costs the describer.</p></div>
+
+<h2 id="ev-references">References</h2>
+<ol class="references">
+  <li id="ev-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Detective">"Detective"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="ev-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="ev-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="ev-note-4"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

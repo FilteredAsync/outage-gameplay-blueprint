@@ -1,0 +1,178 @@
+<p class="eyebrow">RESOLUTION · THE VOTE AND THE ENDGAME</p>
+<h1>Voting &amp; win conditions</h1>
+<p class="kicker">A vote is not a free lever the town may pull whenever it likes — it costs the same power the town is trying to restore, and it is cast with the body rather than the mouse.</p>
+
+<ul class="toc">
+  <li><a href="#vt-cost">Calling a vote costs power</a></li>
+  <li><a href="#vt-physical">The vote is a position, not a click</a></li>
+  <li><a href="#vt-ties">Ties, and the Judge we are not building</a></li>
+  <li><a href="#vt-anonymous">The dark ballot, under consideration</a></li>
+  <li><a href="#vt-win">Win conditions, derived</a></li>
+  <li><a href="#vt-thresholds">What is still open</a></li>
+</ul>
+
+<p>The vote is the part of the genre that gets copied without being examined. MAFIA ships a competent version
+of the standard article: a fifteen-second first day used for setup rather than argument, sixty seconds of
+discussion in one global text channel, thirty seconds of flat voting with an explicit Skip, and a ten-second
+grace period before the lights go out again — no nomination, no seconding, no
+trial.<sup class="ref"><a href="#vt-note-1">[1]</a></sup> Nothing is wrong with it, which is the problem. A
+lever instead of a button, a wheel instead of a grid: the presentation changes and the decision does not — the
+player still asks <em>who do I click</em>, and answers at zero cost. Outage changes what the vote <em>is</em>:
+what it costs, and how it is expressed.</p>
+
+<details>
+  <summary>MAFIA's day cycle, for reference</summary>
+  <table>
+    <tr><th>Segment</th><th>Duration</th><th>Notes</th></tr>
+    <tr><td>First day phase</td><td>15s</td><td>Setup window; perk selection happens here, not discussion</td></tr>
+    <tr><td>Discussion</td><td>60s</td><td>One global text channel; silenced and detained players excluded</td></tr>
+    <tr><td>Voting</td><td>30s</td><td>Flat vote plus explicit Skip; Skip ends voting early</td></tr>
+    <tr><td>Grace</td><td>10s</td><td>Then night</td></tr>
+  </table>
+  <p class="meta">Source: "Day Phase", Roblox MAFIA Wiki. Skip is disabled at five or fewer players alive.</p>
+</details>
+
+<h2 id="vt-cost">Calling a vote costs power</h2>
+
+<p>You cannot hold a vote in the dark. With
+<a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates
+anywhere in the game</a>, a blind vote is a vote for a coat. So the lights come on — and they run on the same
+finite generator charge that
+<a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">restoration consumes and the town
+is trying to fill</a>. Calling a vote draws that charge down, which prices the vote in the town's own win
+condition.</p>
+
+<p>Every accusation the town formalises is power not spent on winning, and a vote becomes a purchase from a
+budget with three claims on it: restoration work, holding lights on, and settling arguments. The match contains
+a limited number of votes that nobody authored — the count falls out of how the round was played. That price
+must be legible <em>before</em> a vote is called, in the units the restoration display already uses, or the
+town cannot argue about it.</p>
+
+<p><span class="sig">voteChargeCost: number — a vote's draw on the generator, denominated in the same units as a restoration step</span></p>
+
+<p><strong>"Let's just skip and see" acquires a price.</strong> In a free-vote game, abstention is the efficient
+early play: gather costless information, remove nobody, repeat. MAFIA legislates against this directly,
+disabling Skip once five or fewer players remain.<sup class="ref"><a href="#vt-note-1">[1]</a></sup> Outage
+needs no such rule: not voting is the world's default state, <em>calling</em> a vote is the expensive act, and
+there is no Skip button because there is nothing to skip. A round with no votes is a legitimate strategy with a
+legible cost — you kept your charge, and you let a killer live in the dark with you.</p>
+
+<p><strong>The town must argue whether an accusation is worth a vote.</strong> "He was near the east stairwell"
+is a claim about the world; "that is not worth four minutes of generator" is a claim about priorities. A read
+can be correct and still not worth buying, and that gap is weaponisable: a killer can push loudly for a vote he
+knows is wrong, costing the town charge <em>and</em> a worker, or argue for patience against the vote that
+would catch him, wearing the costume of the teammate saving power for the stations.</p>
+
+<p><strong>The resource ties back into restoration.</strong> Charge spent on votes is charge unavailable at the
+stations, so a town that argues its way through the round arrives at the final stretch unable to finish. And
+because <a class="x" data-go="cycle/power" href="#cycle/power">the killer can trigger an outage early or hold
+one open at a traceable cost</a>, he is not only manufacturing darkness — he is draining the town's capacity to
+formalise suspicion. Provoked chaos becomes productive for him, which most of the genre cannot manage, because
+there the killer's only verb is killing.</p>
+
+<div class="note warn"><span class="t">Watch out</span><p>Who may call a vote is undecided. Unilateral calling
+is simplest but lets one player spend a shared resource alone; requiring a second, or a threshold of bodies at
+a lit switch, fits the positional design below but adds a step that can be griefed by refusal. Decide it
+alongside the charge budget.</p></div>
+
+<h2 id="vt-physical">The vote is a position, not a click</h2>
+
+<p>Players vote by moving. Standing behind the accused, or stepping onto a marked section of floor, is the
+vote; there is no ballot UI to open. The reason is informational. A click-vote is atomic and invisible until
+the tally: the decision happens inside a menu, and the room only ever learns the result. A vote expressed as
+movement is public for its whole duration. Hesitation is visible — the player who walks halfway and stops, the
+pair who will not commit until the loudest player commits, the last-second switch as the count tips. Those are
+the richest tells in the genre, and a portrait grid deletes all of them.</p>
+
+<p>Removing nameplates sharpens this rather than breaking it. You do not read a list of names; you read a
+crowd, by outfit and silhouette — three bodies behind the accused, one of them the red jacket who insisted all
+outage he was at the west station. Miscounting is possible and acceptable: the tally is what the room can see.
+And the charge bought the light that makes those positions readable, so the cost is not a tax to open a menu;
+it buys the visibility.</p>
+
+<p>MAFIA already understands that a vote wants to be a place: their maps are built around a central voting area
+with sitting animations.<sup class="ref"><a href="#vt-note-2">[2]</a></sup> But sitting at their table is
+theatre wrapped around a click, whereas here the position <em>is</em> the ballot — so the marked floor must be
+large enough that bodies cannot deny it, and position locks at the buzzer.</p>
+
+<h2 id="vt-ties">Ties, and the Judge we are not building</h2>
+
+<p>MAFIA resolves a tied vote by doing nothing: with no Judge in the round nobody dies, and with a Judge the
+Judge decides. They also field a Suppressor whose entire ability is deleting one player's
+vote.<sup class="ref"><a href="#vt-note-3">[3]</a></sup> Both are roles whose content is arithmetic, and the
+Judge exists because ties are common in a thirty-second flat vote with a Skip option and no trial step.</p>
+
+<p><strong>Outage explicitly rejects a dedicated tiebreaker role.</strong> A role should be a verb in the
+world: something an observer at distance could mistake for restoration work, something that produces or
+consumes evidence. A role that adjudicates a counting problem is a patch wearing a costume, and it occupies a
+slot <a class="x" data-go="roles/framework" href="#roles/framework">the roster framework</a> cannot afford.</p>
+
+<p>Once votes are scarce, ties need no patching. A tie is already a real outcome with a real consequence: the
+lights were on, the charge is gone, nobody was removed, and the town paid full price for an argument it failed
+to finish. The players who split the room carry that into the next one — exactly the accountability a Judge
+would launder away.</p>
+
+<h2 id="vt-anonymous">The dark ballot, under consideration</h2>
+
+<p>One variant is worth recording, tempting and costly in equal measure: a ballot cast in darkness, tally
+revealed but not the voters. It kills bandwagoning and protects the quiet player who is right.</p>
+
+<p>The cost should be stated plainly, because it is severe. The positional vote's whole value is that you can
+see who moved and when; an anonymous ballot deletes that channel, including the post-vote reads — who stood
+with the player who turned out innocent, who switched at the buzzer — that are the densest deduction material
+the genre has.</p>
+
+<div class="note warn"><span class="t">Watch out</span><p>The dark ballot is not the default and should not be
+prototyped as one. If it ships it ships as a separate mode, and whether that mode is worth maintaining stays
+<a class="x" data-go="reference/open" href="#reference/open">open</a>.</p></div>
+
+<h2 id="vt-win">Win conditions, derived</h2>
+
+<p>Win conditions are usually imported wholesale, and the standard import is MAFIA's: Town wins by eliminating
+all Evil, Mafia wins on numerical parity, and neutrals carry personal conditions — their Jester wins by being
+voted out, their Saboteur by merely surviving.<sup class="ref"><a href="#vt-note-3">[3]</a></sup> Parity is a
+good rule and Outage keeps it. The rest does not survive contact with this design.</p>
+
+<p><strong>The town wins by restoring power</strong> — by driving restoration to completion, or surviving to
+full restoration. Not by eliminating all killers. This is the clause that makes
+<a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">the core
+inversion</a> bite: the objective is a construction task requiring simultaneous work in separated places, so a
+huddle fails on its own terms rather than by rule. A town that never splits up does not lose because the
+designers made it lose; it loses because nothing got built.</p>
+
+<p><strong>The killer wins at parity, or by running the generator to zero.</strong> The second clause is what
+keeps the power system load-bearing. If body count were the only path, the outage cycle, the separated
+stations, the scarce charge and the costed vote would all be set dressing on a game secretly about kills, and
+players would notice. Giving darkness its own victory turns the generator into one meter both factions
+read.</p>
+
+<p>The killer therefore has two lanes that trade against each other. Killing is
+fast, but it <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalates
+in cost within an outage</a> and it <a class="x" data-go="systems/evidence" href="#systems/evidence">manufactures
+the clues the light phase runs on</a>. Draining is slow and quiet: sabotage, holding an outage open, goading the
+town into votes it cannot afford. A killer who cannot find a safe kill is therefore not stalled — he has a
+second job, and the round does not die while he waits. The same meter also prices
+<a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">a rescue</a>, which
+spends labour that was going to the stations.</p>
+
+<p>Two riders. Proposed rather than settled: with no killer left alive, the round resolves immediately as a town
+win rather than marching survivors through an unopposed chore. And a constraint on the roster work — any
+neutral condition must be denominated in this same currency, since a neutral whose victory ignores power argues
+quietly that the power system does not matter.</p>
+
+<h2 id="vt-thresholds">What is still open</h2>
+
+<div class="note warn"><span class="t">Watch out</span><p>Every threshold here is unset: how many votes a
+match's generator charge buys; whether parity means equal-or-greater, and whether bleeding-out players count
+toward it; whether "zero" is a literal floor or a point of no return. They interlock — the vote price is only
+meaningful against the total charge budget, and drain-to-zero is only a real lane if the killer can plausibly
+reach it inside a round. Prototype the charge economy as one system, and leave the town enough charge to be
+wrong once: a town that over-internalises the cost will vote too little and lose to a killer it
+half-identified.</p></div>
+
+<h2 id="vt-references">References</h2>
+<ol class="references">
+  <li id="vt-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="vt-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Maps">"Maps"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="vt-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

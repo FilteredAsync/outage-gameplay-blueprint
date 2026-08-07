@@ -1,0 +1,156 @@
+<p class="eyebrow">SYSTEMS · DOWNED AND RESCUE</p>
+<h1>Downed &amp; rescue</h1>
+<p class="kicker">A struck victim is bleeding out, not dead — and the length of that bleed-out is the single most important number in the game.</p>
+
+<ul class="toc">
+  <li><a href="#dn-strike">The strike is not the kill</a></li>
+  <li><a href="#dn-choice">The killer's two options</a></li>
+  <li><a href="#dn-bleedout">The bleed-out race</a></li>
+  <li><a href="#dn-agency">What the downed player does</a></li>
+  <li><a href="#dn-finisher">The finisher pays in information</a></li>
+  <li><a href="#dn-priorart">A fixed window versus a tuning surface</a></li>
+</ul>
+
+<h2 id="dn-strike">The strike is not the kill</h2>
+
+<p>A successful knife strike does not produce a corpse. It produces a <strong>downed player</strong>: prone,
+reduced to a crawl, alive, and losing. A timer runs from the moment of the strike, and when it expires the
+victim dies where they lie. Until then they can be saved.</p>
+
+<p>A body on the floor is a notification. A body still breathing makes demands of three parties at once: the
+victim, who has seconds to spend; the killer, standing over a decision; and anyone within earshot, who must
+decide whether that noise is worth walking toward. The
+<a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating cost of killing</a>
+governs how often the killer reaches this position; this page governs what he does once he is in it.</p>
+
+<h2 id="dn-choice">The killer's two options</h2>
+
+<p><strong>Walk away.</strong> Nothing further is spent: he leaves quietly, recovers on whatever curve the
+escalation schedule dictates, and creates no evidence beyond what the strike itself made. The cost is that the
+victim is still alive — crawling, screaming, aiming a dropped light — and, if a rescue lands, restored as a witness
+who cannot name him, because there are
+<a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a>,
+but a jacket colour and a direction of travel are enough to start an argument in the light.</p>
+
+<p><strong>Finish now.</strong> The kill is guaranteed; the victim is dead, unrevivable and permanently silent.
+The price is paid immediately and in public, and the price is information.</p>
+
+<table>
+  <tr><th>&nbsp;</th><th>Walk away</th><th>Finish now</th></tr>
+  <tr><td>Outcome</td><td>Probable, not certain</td><td>Certain</td></tr>
+  <tr><td>Evidence created</td><td>Only what the strike made</td><td>Sound, flash, persistent blood</td></tr>
+  <tr><td>Victim retains</td><td>Crawl, scream, light, marking</td><td>Nothing</td></tr>
+  <tr><td>Killer's exposure</td><td>Deferred and conditional</td><td>Immediate and certain</td></tr>
+</table>
+
+<p>Certainty against exposure is a genuine trade — but only under one condition, and the condition is a number.</p>
+
+<h2 id="dn-bleedout">The bleed-out race</h2>
+
+<p>The decision above is real only if the bleed-out timer is tuned to roughly <strong>how long a medic takes to
+cross the map</strong>. Everything on this page hangs off that value.</p>
+
+<p><span class="sig">bleedOutSeconds: number — tuned against measured medic traversal time, not chosen in advance</span></p>
+
+<p><strong>Too long and walking away is always correct.</strong> A wide window makes the downed player a durable
+object rather than an expiring one. The killer never has to commit: he can leave, watch from a doorway and return
+if nobody arrives, or use the body as bait and take the rescuer instead. Finishing immediately throws away that
+option value and pays an information cost for certainty he could have had for free later. The dark phase rots into
+body-camping.</p>
+
+<p><strong>Too short and finishing is always pointless.</strong> If the victim expires before any plausible rescue
+can reach them, the kill is already guaranteed, and spending sound, light and blood on a result you were getting
+anyway is strictly negative. The finisher becomes a button nobody presses.</p>
+
+<p>Both failure modes collapse onto the same behaviour — walk away — for opposite reasons, which is why the failure
+is easy to miss in playtest: the game still functions, matches still end, nobody reports a bug. It has simply
+stopped asking a question. Health here is measured not by whether the system runs but by whether competent players
+choose both branches in the same session.</p>
+
+<p>The target is therefore a <em>distribution</em>, not a duration. Traversal time depends on map size, sightlines,
+whether the scream was heard and from where, and whether the medic will move through the dark alone. The timer must
+land inside the fat middle of that spread, so that "will they get there?" depends on where people actually are —
+precisely the read the killer should be forced to make, in the dark, in about two seconds.</p>
+
+<p><strong>This is the first number to prototype and the one that will be retuned more than anything else in the
+design.</strong> It cannot be derived on paper. The experiment is close to trivial: one map, one downed player, one
+medic starting from a realistic position; run the crossing thirty times and record the spread. Scream radius, crawl
+speed and the length of the rescue action are secondary handles on the same race, to be adjusted after the primary
+number is in the right neighbourhood — never in place of it.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Genuinely open: the bleed-out duration itself, and whether
+rescue is restricted to a medic role or available to anyone at a worse rate. Restricting it makes killing that one
+player the entire strategy; opening it up gives every civilian a job in the dark, which the design wants, but
+flattens the race. Measure the traversal spread before settling either.</p></div>
+
+<div class="warn"><span class="t">Watch out</span><p>Also open: whether a finisher counts as its own step on the
+<a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalation curve</a>, or
+whether strike-plus-finish resolves as one kill. Charging twice may make it never worth taking; the information
+cost may be sufficient on its own.</p></div>
+
+<h2 id="dn-agency">What the downed player does</h2>
+
+<p>A downed player is not a countdown. They keep a small set of verbs, all low-bandwidth and all loud in the right
+circumstances. <strong>Crawling</strong> gives slow movement in a chosen direction — toward a light, into a corridor
+where a searcher will trip over them, or away from wherever the killer went. <strong>Screaming</strong> is
+player-triggered rather than automatic, because an automatic noise is not agency; it gives a bearing, and its timing
+is the victim's to spend. <strong>Dropping or aiming a light</strong> applies if the victim carried one: dropped, it
+is a beacon that outlives them; aimed, it can catch the killer's back as he leaves and hand a silhouette to anyone
+with a sightline. <strong>Marking a surface</strong> leaves something crude and persistent that survives into the
+light phase as <a class="x" data-go="systems/evidence" href="#systems/evidence">testimony material</a>. All of it is
+partial. None of it names anyone.</p>
+
+<p>This matters twice over, and the second reason is the one that justifies the engineering.</p>
+
+<p>For the victim: being killed is the worst experience a social deduction game offers, and in a 3D one it arrives
+with no warning and no reply. The downed window turns death from a spectator event into the most consequential
+seconds of that player's match, and even a failed rescue leaves something someone reads in the light.</p>
+
+<p>For the killer: agency is what puts real risk on the "leave them" branch. A passive timer would make walking
+away nearly free, and the decision in <a href="#dn-choice">§2</a> would collapse no matter how well the number were
+tuned. It is only because the body can crawl into a corridor, scream a bearing and paint a wall with the colour of
+his jacket that leaving costs anything. The verbs are not consolation for the victim; they are the load on the
+killer's choice.</p>
+
+<h2 id="dn-finisher">The finisher pays in information</h2>
+
+<p>The finisher carries <strong>no stat penalty</strong> — no stamina drain, no speed debuff, no cooldown attached
+specifically to it. A stat penalty is private: bookkeeping between the killer and the server, invisible to everyone
+else and therefore incapable of feeding the light phase. Information is public and asymmetric — it lands on the
+killer as risk and on the town as material. Three channels, all partial by construction: a <strong>directional
+sound</strong> distinct from the strike, giving a bearing and never an identity; a <strong>brief flash</strong> from
+the finishing animation, enough to silhouette whoever stands over the body but not enough to be sure; and
+<strong>blood that persists into the light phase</strong>, fixing a location and an approximate time on the shared
+map.</p>
+
+<p>The second-order effect is the point. Because the cost is information rather than a cooldown, a killer who
+finishes every victim does not become weaker — he becomes <em>legible</em>. Three finishers is three sites, three
+bearings and three pools of blood laid out for the <a class="x" data-go="cycle/light" href="#cycle/light">light
+phase</a> to read. That is the engine the design runs on: the killer's dark-phase risk decisions generate the
+light-phase clues.</p>
+
+<h2 id="dn-priorart">A fixed window versus a tuning surface</h2>
+
+<p>Downed states and physical rescue are not new to the genre, and this page claims neither. In MAFIA an attack
+downs the victim into a <strong>ten-second bleedout</strong>, and the night clock is cut to fifteen seconds the
+moment the attack connects.<sup class="ref"><a href="#dn-note-1">[1]</a></sup> That window extends to twenty seconds
+with the Hardened Vitality perk and shrinks to 6.5 seconds with Survivor's Surge, while the Bloodlust perk removes
+the wounded phase entirely and makes the kill unsaveable.<sup class="ref"><a href="#dn-note-2">[2]</a></sup> Their
+Doctor performs a physical rescue — reaching the body and pressing a key on it — and wounded players are highlighted
+for the Doctor when in range.<sup class="ref"><a href="#dn-note-3">[3]</a></sup></p>
+
+<p>The differences are narrow and structural. Theirs is a <strong>fixed constant with purchased modifiers</strong>:
+the window a player gets depends on what they bought before the round. Outage's is the <strong>primary tuning
+surface of the design</strong>, uniform for everyone, with nothing on sale that changes it. Theirs resolves the
+rescuer's search with a highlight; Outage has none to lean on, so the medic finds the body by sound, by blood, by a
+dropped beam, or because the victim crawled somewhere findable — which is exactly why the downed player needs verbs.
+And their rescue races a collapsing round clock as much as a bleedout, whereas
+Outage's runs inside a <a class="x" data-go="cycle/dark" href="#cycle/dark">dark phase the killer can partly
+influence</a> at a traceable cost — so a killer holding the outage open to hunt holds it open for the medic too.</p>
+
+<h2 id="dn-references">References</h2>
+<ol class="references">
+  <li id="dn-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dn-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="dn-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Doctor">"Doctor"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

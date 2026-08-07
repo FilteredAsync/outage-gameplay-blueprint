@@ -1,0 +1,174 @@
+<p class="eyebrow">SYSTEMS · THE KILL</p>
+<h1>The kill</h1>
+<p class="kicker">The knife is a walk, a commitment, and a bill that grows every time you use it inside the same outage.</p>
+
+<ul class="toc">
+  <li><a class="x" data-go="systems/kill//kl-knife" href="#systems/kill//kl-knife">A knife, and a walk</a></li>
+  <li><a class="x" data-go="systems/kill//kl-commitment" href="#systems/kill//kl-commitment">The commitment window</a></li>
+  <li><a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">Escalating cost, not a cooldown</a></li>
+  <li><a class="x" data-go="systems/kill//kl-hardstop" href="#systems/kill//kl-hardstop">A soft limit against a hard stop</a></li>
+  <li><a class="x" data-go="systems/kill//kl-open" href="#systems/kill//kl-open">What is still open</a></li>
+</ul>
+
+<h2 id="kl-knife">A knife, and a walk</h2>
+
+<p>The killer carries a knife. There is no targeting menu, no list of names to click, no ranged
+resolve of any kind. To kill someone you must find them in the dark, get within arm's reach, and be
+standing there when it happens. Every kill is preceded by a walk the killer navigates personally, in
+the same low visibility everyone else is suffering.</p>
+
+<p>This is the load-bearing consequence of removing nameplates. Because identity is inferred rather
+than displayed — see <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">the avatar as identity signal</a>
+— the approach is not a formality on the way to a confirmed target. It is where the killer decides,
+under real uncertainty, that the silhouette ahead is the person they think it is, that nobody else
+is close enough to see, and that no beam is about to sweep the room. A menu-driven kill resolves all
+of that in the abstract, where nobody can catch it. A walk puts the decision in the world, where it
+can go wrong.</p>
+
+<p>It also gives the crowd its teeth. <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">The core inversion</a>
+depends on proximity being the requirement rather than the risk: a huddle in the dark is a room full
+of bodies at knife range, none of them certain who is beside them. If the kill resolved at range,
+the huddle would be exactly as safe as it is in every other game in the genre.</p>
+
+<p>Ranged killing is worth naming as the road not taken, because the competitor takes it. In MAFIA
+an attack is made with a gun at any range or a knife up close, aimed and fired in the world.<sup class="ref"><a href="#kl-note-1">[1]</a></sup>
+Their gunfire is genuinely well handled — the flash is a positional, occludable world light rather
+than a screen-wide broadcast, and a Silencer perk removes it and caps gunshot audio at eighty
+studs.<sup class="ref"><a href="#kl-note-2">[2]</a></sup> That is good prior art worth learning from.
+But a gun makes the approach optional, and the approach is the whole mechanism here.</p>
+
+<h2 id="kl-commitment">The commitment window</h2>
+
+<p>The strike is not instantaneous. It opens a <strong>commitment window</strong>: a short locked
+animation during which the killer cannot cancel, cannot break away, and cannot pretend to be doing
+something else. For the length of that window the killer is a body in a recognisable posture, and if
+anyone's light finds them, they are not merely suspicious — they are identifiable by outfit and
+silhouette to everyone who sees it.</p>
+
+<p><span class="sig">commitWindowSeconds: number — long enough to be caught, short enough not to be a coin flip</span></p>
+
+<p>Roughly one second is the right order of magnitude, to be tuned against how fast a flashlight beam
+sweeps a room. The window has to be long enough that a nearby light is a genuine threat, and short
+enough that the killer is punished for a bad read on the room rather than for bad luck.</p>
+
+<p>The argument for it is simple: a button press cannot buy tension, because tension is a duration.
+An instant kill has a moment of risk that is over before anyone can act on it, so the only thing
+the killer weighs is whether the target is correct. A window converts the decision into an interval
+that other players occupy at the same time — and an interval is something a beam can cross, a
+witness can turn toward, and a survivor can describe afterwards. It is the difference between "I
+think he did it" and "I saw someone in the grey coat standing over her for a second."</p>
+
+<p>It is therefore not a penalty bolted onto the kill; it is the moment during which the kill is
+observable at all, and so the source of most of what ends up in
+<a class="x" data-go="systems/evidence" href="#systems/evidence">testimony</a>. The strike does not
+finish the victim — it downs them, and the killer's next decision is the one covered in
+<a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">the bleed-out race</a>.</p>
+
+<h2 id="kl-escalation">Escalating cost, not a cooldown</h2>
+
+<p>Rate limiting the knife is the hardest number problem in the design, and the obvious solution is
+wrong. <strong>A flat eight-to-ten-second cooldown is rejected.</strong></p>
+
+<p>The reason is that a flat cooldown is loosest exactly where the danger is highest. When players
+are properly dispersed across separated restoration stations — which is what the power system is
+built to force — the real limiter on killing is not any timer the game imposes. It is travel and
+search time in the dark, realistically ten to twenty seconds between viable targets and often much
+more. A ten-second cooldown expires while the killer is still walking. It binds nothing; it is a
+limiter that only activates when it is not needed.</p>
+
+<p>Then consider the crowd this design deliberately creates. Six people together in an unlit room,
+all within arm's reach, is a scenario the game actively produces — huddling is never forbidden here,
+it simply loses the town its objective. Against that crowd, a ten-second cooldown is a six-person
+wipe inside a minute. The same number is at once too loose to matter and loose enough to end the
+round.</p>
+
+<p>So the cost is not a constant. Within a single outage, each kill makes the next one louder and
+slower:</p>
+
+<ul>
+  <li><strong>First kill</strong> — quiet, short recovery. The killer's best case, and the one the
+  design expects to be the common case.</li>
+  <li><strong>Second kill</strong> — louder, with a noticeably wider audible radius, and a longer
+  recovery before the knife is usable again.</li>
+  <li><strong>Third kill</strong> — effectively self-announcing. Not forbidden, but the killer is
+  buying the body with their own concealment, and the survivors get a direction to walk in.</li>
+</ul>
+
+<p>The counter is scoped to the outage and resets when the lights come back. Escalation is paid in
+information, not in stats — no damage nerf, no movement penalty, nothing the victim would notice.
+The cost of acting is that acting can be heard, and the light phase is where that gets argued about.
+It composes with <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge</a>:
+a killer who wants a longer dark has to pay traceably for it.</p>
+
+<h3 id="kl-derivation">Tune the target, derive the curve</h3>
+
+<p>The design target is <strong>one to two kills per outage</strong>. That number comes first. The
+recovery times and audible radii are whatever values produce it at the player count being tested —
+they are outputs of the tuning process, not inputs to it.</p>
+
+<p><span class="sig">killsPerOutageTarget: 1–2 — the design target; the escalation curve is derived from it</span></p>
+
+<p>This ordering matters more than it sounds. Fix the curve first and every player-count change
+silently rewrites the pacing of the match, because the same recovery time means something completely
+different with six players alive than with twenty. Tuning kills-per-outage instead keeps the pacing
+constant and lets the curve move underneath it. The table illustrates the shape, not decided values.</p>
+
+<table>
+  <tr><th>Kill (within one outage)</th><th>Recovery</th><th>Audible radius</th><th>What it leaves behind</th></tr>
+  <tr><td>First</td><td>short</td><td>narrow — a nearby room</td><td>local sound, possible witness in the commitment window</td></tr>
+  <tr><td>Second</td><td>longer</td><td>wide — a wing of the map</td><td>a direction most of the map can act on</td></tr>
+  <tr><td>Third</td><td>longest</td><td>effectively map-wide</td><td>a self-announcement; the survivors know where to go</td></tr>
+</table>
+
+<h2 id="kl-hardstop">A soft limit against a hard stop</h2>
+
+<p>MAFIA solves the same problem with a wall. Only one Mafia kill lands per night; if two attempts
+land simultaneously one of them simply fails, likely exposing the attacker. And the instant an
+attack connects, the night clock is cut to fifteen seconds.<sup class="ref"><a href="#kl-note-1">[1]</a></sup>
+That is a hard cap plus a hard stop, and it is effective — the killer cannot chain kills because the
+night ends.</p>
+
+<p>The cost shows up on everyone else's turn. A ninety-second night collapses to roughly fifteen the
+moment the killer succeeds, so the investigative and protective roles only get a full night if the
+killer stalls — and stalling is itself punished, since two consecutive killless nights automatically
+eliminate the Mafia member with the fewest kills.<sup class="ref"><a href="#kl-note-3">[3]</a></sup>
+The rate limit is paid for by truncating the phase in which everybody else has something to do.</p>
+
+<p>Outage's escalation is a gradient rather than a wall, and a kill does not shorten the outage. The
+dark phase is governed by the power system and by what the town accomplishes at the stations, not by
+whether the killer got someone. A second kill is always available; it just costs more concealment
+than the first. That keeps the decision in the killer's hands — greed is playable, and sometimes
+correct — and keeps the outage's length a property of the world rather than a reaction to the
+killer's success.</p>
+
+<h2 id="kl-open">What is still open</h2>
+
+<div class="note warn">
+  <span class="t">Watch out</span>
+  <p>Whether the escalation counter increments on the <em>strike</em> or on the completed
+  <em>finisher</em> is undecided, and it changes the killer's calculus substantially. Counting
+  strikes means downing two people costs full escalation even if both are rescued; counting
+  finishers makes walking away cheap in two currencies at once. Prototype alongside the bleed-out
+  timer, since the two interact directly.</p>
+</div>
+
+<div class="note warn">
+  <span class="t">Watch out</span>
+  <p>With no nameplates, the knife's behaviour toward a fellow killer is unspecified — whether a
+  strike on an ally is blocked, wasted, or lethal, and whether killers get any recognition
+  affordance at all. It depends on how many evil roles a round contains, which is not settled.</p>
+</div>
+
+<div class="note warn">
+  <span class="t">Watch out</span>
+  <p>Kills per outage at various player counts remains open. The 1–2 target assumes a mid-sized
+  round; at low counts one kill may already be too many, and the curve may need to start at its
+  second step.</p>
+</div>
+
+<h2 id="kl-references">References</h2>
+<ol class="references">
+  <li id="kl-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="kl-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="kl-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

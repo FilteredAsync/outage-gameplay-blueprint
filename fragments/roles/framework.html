@@ -1,0 +1,89 @@
+<p class="eyebrow">ROLES · THE FRAMEWORK BEFORE THE ROSTER</p>
+<h1>Role framework</h1>
+<p class="kicker">The roster is being rebuilt from nothing, so what is settled is not a list of roles but the rules any list has to survive.</p>
+
+<ul class="toc">
+  <li><a class="x" data-go="roles/framework//rf-phase" href="#roles/framework//rf-phase">Phase before alignment</a></li>
+  <li><a class="x" data-go="roles/framework//rf-balance" href="#roles/framework//rf-balance">Weighting the roster</a></li>
+  <li><a class="x" data-go="roles/framework//rf-cover" href="#roles/framework//rf-cover">Cover actions and the distance test</a></li>
+  <li><a class="x" data-go="roles/framework//rf-budget" href="#roles/framework//rf-budget">The ability budget</a></li>
+  <li><a class="x" data-go="roles/framework//rf-archetypes" href="#roles/framework//rf-archetypes">Illustrative shapes</a></li>
+  <li><a class="x" data-go="roles/framework//rf-audit" href="#roles/framework//rf-audit">Auditing the existing fourteen</a></li>
+</ul>
+
+<h2 id="rf-phase">Phase before alignment</h2>
+
+<p>Social deduction rosters are conventionally assembled alignment-first: decide how many are evil, good and neutral, then hand each a verb. Outage inverts that. The first question asked of any proposed role is not <em>whose side is it on</em> but <em>which phase does it live in</em> — dark, light, or both. Alignment is settled afterwards, against a phase distribution already fixed.</p>
+
+<p>Alignment-first rosters drift toward the light, because light-phase abilities are easier to design: the player can see, the fiction is legible, and nothing has to be communicated through sound and silhouette. Follow that gradient for fourteen roles and the blackout ends up empty — the killer has a verb, almost nobody else does, and the lobby waits for the lights so the interesting part can start. That is the failure <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">the core inversion</a> exists to prevent; a roster that empties the dark has quietly reverted the game to a lit game with a scary interlude.</p>
+
+<p>MAFIA's thirteen roles sit in three factions — Town, Mafia, Neutral.<sup class="ref"><a href="#rf-note-1">[1]</a></sup> Sorted by phase instead, the shape is clear: nearly every role whose verb acts on the <em>world</em> acts at night — the Detective's scans, the Doctor's revival, the Mafia's kill, the Witch's silence, the Saboteur's traps, the Janitor's cleanup, the Bodyguard's protection.<sup class="ref"><a href="#rf-note-2">[2]</a></sup> Their daylight roles act almost entirely on the <em>vote</em>: the Judge breaks ties, the Suppressor deletes a ballot, the Jester wins by being voted out, the Detainer's detention removes both jailer and detainee from the discussion channel — the Vigilante's public day shot is the one exception.<sup class="ref"><a href="#rf-note-3">[3]</a></sup> That is coherent for them, because their day is a sixty-second discussion timer followed by thirty seconds of voting.<sup class="ref"><a href="#rf-note-3">[3]</a></sup> There is no world to act on in daylight, so day-active roles act on procedure.</p>
+
+<p>Outage cannot copy that split, because <a class="x" data-go="cycle/light" href="#cycle/light">the light phase is labour</a>, not a timer — a light-active role here must have somewhere to put its hands. And because the light phase already has a job, the dark is the phase at risk of emptying out, and the one the roster must be built to fill first.</p>
+
+<p class="meta">Reports of a fourth MAFIA faction ("Veil") circulated during research but could not be verified. Three factions is what currently ships, and nothing here is designed against a fourth.</p>
+
+<h2 id="rf-balance">Weighting the roster</h2>
+
+<p>Every role is classified by where its <strong>decisive verb</strong> lives — the action that, if never performed, would make the role pointless. Most roles act in both phases, but usually only one carries the decision. That gives three buckets: dark-decisive, light-decisive, and dual, where dual means the role genuinely loses half its function if either phase is removed.</p>
+
+<p><span class="sig">darkActiveShare: number — dark-decisive plus dual, as a fraction of the town roster; floor 0.6</span></p>
+
+<p>The targets below are starting points to be tuned against round length and player count, not sacred numbers. Dark-decisive and dual roles together should be at least sixty per cent of the roster. Light-decisive roles should not exceed a fifth — at fourteen that is three, and three is a ceiling, not a quota to fill. The killer counts as dark-decisive but not toward the town's dark share; a blackout where the only person with something to do is the person with the knife is exactly the emptiness being designed out. Independent of ratios, roughly one live player in four should hold a dark-phase verb, so no plausible deal leaves a cluster with nothing but a flashlight.</p>
+
+<p>None of this conflicts with the rule that <em>everyone</em> has something to do in the dark. Civilians hide, barricade, hold a light for someone else, listen, and move between objectives; that is baseline for every player. The sixty per cent floor is about something stronger — roles whose interesting decision is made while the power is off.</p>
+
+<h2 id="rf-cover">Cover actions and the distance test</h2>
+
+<p>A role that does nothing in its inactive phase is identified by its stillness. This is the quietest way a roster leaks, and it is invisible on paper because nobody writes down what a role is <em>not</em> doing. So it becomes a required field: every role specifies a cover action for the phase where its decisive verb is unavailable, and a role without one is not finished.</p>
+
+<p>The test is deliberately blunt. <strong>Can an observer at distance — no nameplates, no clear view of hands, only posture, position and motion — distinguish this role doing its job from a civilian doing restoration work?</strong> If not, the role leaks. Applied honestly it kills a lot of attractive designs: a role that must stand alone at a prop for eight seconds fails unless civilians also stand alone at props, and a role that must sprint between two rooms fails unless restoration already sends people between them.</p>
+
+<p>Which is why restoration answers most cover problems rather than a special-cased animation per role. Because <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">restoration requires simultaneous inputs at separated stations</a>, the light phase is full of people crouched at panels, crossing corridors and waiting at posts. Any role whose busywork resembles station work is camouflaged for free. Design cover actions to sit inside that traffic, not beside it.</p>
+
+<h2 id="rf-budget">The ability budget</h2>
+
+<p>Each role gets one primary verb and at most one passive. The constraint is not engineering cost — abilities are cheap to write — but that every additional verb must be balanced against darkness, against <a class="x" data-go="systems/evidence" href="#systems/evidence">the evidence loop</a>, and against every other role. Fourteen single-verb roles is tractable; fourteen three-verb roles is not. An ability earns its slot by scoring on at least three of four properties.</p>
+
+<ul>
+  <li><strong>Physical.</strong> It requires the body to be somewhere. No menu targeting, no action at a distance on a player picked from a list. To affect someone, be near them.</li>
+  <li><strong>Committed.</strong> It occupies a window in which the user is vulnerable, visible if lit, and unable to retract — the same logic that governs <a class="x" data-go="systems/kill" href="#systems/kill">the kill's commitment window</a>, applied to helpful abilities too.</li>
+  <li><strong>Evidence-generating.</strong> Using it leaves something partial behind: a sound with a direction, a mark, a door state, a light that was briefly on. Silent abilities are closed loops that change outcomes without feeding the argument.</li>
+  <li><strong>Counterable.</strong> Someone who guesses right and is in the right place can interfere. An ability nobody can be present for is a die roll.</li>
+</ul>
+
+<p>The failure modes mirror those. <strong>Instant</strong> abilities skip the window and delete the counterplay. <strong>Ranged</strong> abilities dissolve the proximity requirement the dark phase rests on. <strong>Oracles</strong> — anything resolving to certainty about who someone is or what side they are on — are worst, because Outage's evidence is deliberately partial and a single certainty collapses the testimony layer around it. Information abilities are allowed, but they pay in position: you learn something because you were somewhere, and being somewhere was a risk.</p>
+
+<h2 id="rf-archetypes">Illustrative shapes</h2>
+
+<p>These illustrate the <em>shape</em> a compliant role takes. None is a roster entry. A dark-decisive support archetype might place light sources: physical, committed while placing, evidence-generating because a placed light becomes a landmark others reason about, counterable because the light reveals the placer. Its cover is hauling and re-siting those fixtures during restoration, indistinguishable at distance from panel work. A dual archetype might mark surfaces in the dark and read those marks in the light, losing half its function if either phase is removed. A light-decisive forensic archetype reads what the killer's risk decisions left behind — partial, contestable, never an arrow to a player — and covers in the dark by running a restoration station, because there is nothing yet to read.</p>
+
+<h2 id="rf-audit">Auditing the existing fourteen</h2>
+
+<p>The current fourteen roles predate this framework and are audited against it rather than preserved. The procedure runs in a fixed order; alignment is re-derived last, after phase and ability survive.</p>
+
+<table>
+  <tr><th>Step</th><th>What is checked</th><th>Failure means</th></tr>
+  <tr><td>1 · Phase sort</td><td>Classify each role dark-decisive, light-decisive, or dual. Count the columns.</td><td>The roster misses the sixty per cent floor and roles must be rewritten into the dark, not added.</td></tr>
+  <tr><td>2 · Cover</td><td>Write the inactive-phase cover action for each role, then apply the distance test.</td><td>The role leaks. Give it cover inside restoration traffic or cut it.</td></tr>
+  <tr><td>3 · Evidence</td><td>Name what using the ability puts into the next light phase.</td><td>Closed loop. The ability changes outcomes without feeding argument.</td></tr>
+  <tr><td>4 · Nameplate</td><td>Does the role trade on certain identification of a specific player?</td><td>The role evaporates. Rebuild it around partial information or delete it.</td></tr>
+  <tr><td>5 · Filler</td><td>Does the role have a real verb in at least one phase?</td><td>Cut or arm it. No role ships as a bystander.</td></tr>
+</table>
+
+<p>Step four will do the most damage, and it should. <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">Removing nameplates</a> voids any role whose ability presumes you can name the person you are pointing at: alignment checks, protect-target-X, silence-player-Y, anything selected from a roster list, and any death reveal handing the room a certain identity. In MAFIA these work because identification is free — their forensic scan resolves to a named owner plus an arrow to that player's live position, and names render above heads in play. Some of the fourteen survive rewriting as proximity abilities, "the person in front of me"; the rest should be replaced rather than patched.</p>
+
+<p>Step five is the cheap win. MAFIA's Civilian has no ability at all, and several specials are gated behind lobby-size thresholds, so in a large round a meaningful share of players have nothing to do at night but hold a flashlight.<sup class="ref"><a href="#rf-note-1">[1]</a></sup> Fourteen roles with real verbs beats thirteen with a placeholder.</p>
+
+<p>A role failing one step is rewritten; a role failing two is replaced. The audit is expected to be destructive. A roster designed before phase gating, before the escalating <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">cost curve on kills</a>, and before nameplates were removed will lose several members, and that is cheaper than carrying them.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>Whether Outage gates roles by lobby size at all is open. MAFIA gates several — Detective from three players, Judge from eight, Vigilante from ten, Suppressor from eleven, Bodyguard from thirteen, with the Saboteur always present.<sup class="ref"><a href="#rf-note-1">[1]</a></sup> Gating protects small rounds but is also how their large rounds end up with idle players. The alternative, a fixed core roster with the phase floor enforced at every count, is untested. Decide alongside round length and player count.</p></div>
+
+<div class="note"><span class="t">Note</span><p>Faction counts are deliberately absent here. Once the phase distribution holds and every ability passes the budget, assigning alignment is tuning against the win conditions and <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">the cost of calling a vote</a>. Doing it first is what produces empty blackouts.</p></div>
+
+<h2 id="rf-references">References</h2>
+<ol class="references">
+  <li id="rf-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="rf-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="rf-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

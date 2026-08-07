@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outage — Gameplay Blueprint</title>
+<meta name="description" content="A research field guide to vehicles on Roblox: building chassis (VehicleSeat, constraints, raycast suspension), making dynamic vehicles function in live games (network ownership, input, air/sea/hover, performance), and letting players build their own custom vehicles (placement systems, runtime assembly, serialization). Wikipedia-style citations to primary sources throughout.">
+<style>
+/* ================= THEMES ================= */
+:root[data-theme="dark"] {
+  --paper: #15191F; --ink: #E3E9EF; --muted: #9AA6B2;
+  --accent: #56B8D8; --accent-ink: #7ECDE6; --accent-strong: #1B6E8C;
+  --code-bg: #0E1116; --code-ink: #D9E1E8; --code-dim: #6E7A86;
+  --line: #2A323C; --card: #1B222B; --surface: #1B222B;
+  --code-inline: #232B35; --row-line: #222932;
+  --good: #86D8A0; --warn: #E4BE7C; --bad: #E08A7A;
+  --tk-k: #C586C0; --tk-s: #98C379; --tk-n: #D19A66; --tk-b: #61AFEF; --tk-bi: #E5C07B;
+  --flash: #24384A; --shadow: rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+:root[data-theme="midnight"] {
+  --paper: #0A0D14; --ink: #DDE3F0; --muted: #8B93A8;
+  --accent: #8B96F8; --accent-ink: #A6AEFF; --accent-strong: #3A44A8;
+  --code-bg: #05070C; --code-ink: #D9E1E8; --code-dim: #626C84;
+  --line: #1E2433; --card: #11151F; --surface: #11151F;
+  --code-inline: #1A2030; --row-line: #181E2B;
+  --good: #8FE0A8; --warn: #E8C27E; --bad: #E88A8A;
+  --tk-k: #B48EF0; --tk-s: #8FD0A0; --tk-n: #E0B070; --tk-b: #8B96F8; --tk-bi: #E8C27E;
+  --flash: #1D2440; --shadow: rgba(0,0,0,.55);
+  color-scheme: dark;
+}
+:root[data-theme="studio"] {
+  --paper: #252829; --ink: #E8E8E8; --muted: #A0A6A8;
+  --accent: #58B6E2; --accent-ink: #7CC5EA; --accent-strong: #1F5E80;
+  --code-bg: #1B1D1E; --code-ink: #E0E0E0; --code-dim: #7A8286;
+  --line: #3A3F41; --card: #2E3234; --surface: #2E3234;
+  --code-inline: #35393B; --row-line: #333739;
+  --good: #8CD9A0; --warn: #E2BC7A; --bad: #E28A7A;
+  --tk-k: #F86D7C; --tk-s: #ADF195; --tk-n: #FFC600; --tk-b: #84D6F7; --tk-bi: #F7C95C;
+  --flash: #34424C; --shadow: rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --paper: #FBFCFD; --ink: #1B232B; --muted: #5A6774;
+  --accent: #0B7285; --accent-ink: #085566; --accent-strong: #0B7285;
+  --code-bg: #14181D; --code-ink: #D9E1E8; --code-dim: #7E8A96;
+  --line: #DCE3E8; --card: #F2F7F9; --surface: #F3F6F8;
+  --code-inline: #EEF2F5; --row-line: #ECF0F3;
+  --good: #1B7A3D; --warn: #8A5A08; --bad: #B8503F;
+  --tk-k: #C586C0; --tk-s: #98C379; --tk-n: #D19A66; --tk-b: #61AFEF; --tk-bi: #E5C07B;
+  --flash: #DCEBF7; --shadow: rgba(30,40,60,.14);
+  color-scheme: light;
+}
+
+/* ================= BASE ================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  font-size: 17px; line-height: 1.65;
+  transition: background .25s, color .25s;
+}
+:root { --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+        --mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", monospace; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; line-height: 1.18; }
+h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin: .4rem 0 .8rem; }
+h2 { font-size: 1.42rem; font-weight: 650; letter-spacing: -0.01em; margin: 2.9rem 0 .8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.08rem; font-weight: 650; margin: 1.8rem 0 .5rem; }
+h4 { font-size: .95rem; font-weight: 650; margin: 1.4rem 0 .4rem; color: var(--muted); }
+[id] { scroll-margin-top: 118px; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: .4rem; }
+strong { color: var(--ink); }
+a { color: var(--accent-ink); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--accent-ink); }
+::selection { background: var(--accent); color: var(--paper); }
+.snum { font-family: var(--mono); font-size: .78em; color: var(--accent); font-weight: 600; margin-right: .55rem; }
+
+/* ================= HEADER / NAV ================= */
+header {
+  position: sticky; top: 0; z-index: 60; background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.hrow {
+  max-width: 88ch; margin: 0 auto; padding: .55rem 1.2rem 0;
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+}
+.brand { font-family: var(--mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); white-space: nowrap; font-weight: 600; }
+.brand .bx { color: var(--muted); }
+.spacer { flex: 1; }
+.search { position: relative; }
+.search input {
+  background: var(--card); border: 1px solid var(--line); color: var(--ink);
+  border-radius: 999px; padding: .28rem .8rem; font-size: .78rem; width: 180px;
+  font-family: var(--display);
+}
+.search input:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.search .results {
+  position: absolute; top: 115%; right: 0; width: 360px; max-height: 350px; overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 10px 30px var(--shadow); display: none; z-index: 70;
+}
+.search .results.open { display: block; }
+.search .results a { display: block; padding: .5rem .8rem; font-size: .84rem; border-bottom: 1px solid var(--row-line); font-family: var(--display); text-decoration: none; color: var(--ink); }
+.search .results a small { display: block; color: var(--muted); font-size: .72rem; }
+.search .results a:hover { background: var(--surface); }
+.themes { display: flex; gap: .35rem; }
+.themes button {
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase;
+  padding: .3em .8em; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.themes button.on { color: var(--accent-ink); border-color: var(--accent-ink); }
+.themes button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+nav.tabs { max-width: 88ch; margin: 0 auto; padding: .3rem .9rem .45rem; display: flex; gap: .2rem; overflow-x: auto; }
+nav.tabs button {
+  font-family: var(--display); font-size: .85rem; font-weight: 650; padding: .36em .8em;
+  border-radius: 6px; border: 1px solid transparent; background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button.on { color: var(--accent-ink); background: var(--card); border-color: var(--line); }
+nav.tabs button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+nav.subtabs { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 76px; z-index: 50; }
+nav.subtabs .srow { max-width: 88ch; margin: 0 auto; padding: 0 1.2rem; display: flex; gap: .15rem; overflow-x: auto; }
+nav.subtabs button {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--muted); padding: .5rem .7rem; cursor: pointer; white-space: nowrap;
+}
+nav.subtabs button:hover { color: var(--ink); }
+nav.subtabs button.on { color: var(--accent-ink); border-bottom-color: var(--accent); }
+nav.subtabs button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+
+/* ================= LAYOUT ================= */
+main { max-width: 76ch; margin: 0 auto; padding: 2rem 1.4rem 5rem; }
+.pane { display: none; }
+.pane.on { display: block; }
+.show-all .pane { display: block; border-bottom: 3px double var(--line); margin-bottom: 3.5rem; padding-bottom: 2.5rem; }
+.allhead { display: none; }
+.show-all .allhead {
+  display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent); margin: 1.2rem 0 0;
+}
+.pane > h2:first-of-type { border-top: none; padding-top: 0; margin-top: 1.4rem; }
+
+/* ================= PAGE HEADER (per pane) ================= */
+.eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 .2rem; }
+.kicker { color: var(--muted); font-size: 1.06rem; font-style: italic; margin: 0 0 .6rem; }
+.meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); margin: 1rem 0 0; line-height: 1.7; }
+.legend {
+  display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; border: 1px solid var(--line);
+  border-radius: 8px; padding: .9rem 1.1rem; margin: 1.6rem 0 0; font-size: .86rem; color: var(--muted);
+  font-family: var(--display);
+}
+.legend > div { flex: 1 1 200px; min-width: 180px; }
+ul.toc { font-family: var(--display); font-size: .92rem; columns: 2; column-gap: 2.5rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: toc; }
+ul.toc li { counter-increment: toc; margin-bottom: .35rem; break-inside: avoid; }
+ul.toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: .72rem; color: var(--accent); margin-right: .6rem; }
+ul.toc a { text-decoration: none; color: var(--ink); }
+ul.toc a:hover { color: var(--accent-ink); }
+
+/* ================= CODE ================= */
+pre.code {
+  background: var(--code-bg); color: var(--code-ink); border-radius: 8px;
+  padding: 1rem 1.2rem; overflow-x: auto; margin: 1.1rem 0 1.4rem;
+  font-size: .8rem; line-height: 1.6; position: relative;
+}
+pre.code code { font-family: var(--mono); background: none; padding: 0; color: inherit; font-size: 1em; }
+pre.code .copy {
+  position: absolute; top: .55rem; right: .55rem; font-family: var(--mono); font-size: .62rem;
+  letter-spacing: .05em; text-transform: uppercase; padding: .2em .7em;
+  background: color-mix(in srgb, var(--code-bg) 60%, var(--ink) 6%); color: var(--code-dim);
+  border: 1px solid color-mix(in srgb, var(--code-dim) 35%, transparent); border-radius: 999px;
+  cursor: pointer; opacity: 0; transition: opacity .15s;
+}
+pre.code:hover .copy { opacity: 1; }
+code, p code, li code, td code, dd code {
+  font-family: var(--mono); font-size: .84em; background: var(--code-inline);
+  border-radius: 3px; padding: .08em .35em; color: var(--ink);
+}
+.tok-kw { color: var(--tk-k); } .tok-str { color: var(--tk-s); } .tok-num { color: var(--tk-n); }
+.tok-com { color: var(--code-dim); font-style: italic; } .tok-fn { color: var(--tk-b); }
+.tok-builtin { color: var(--tk-bi); } .tok-out { color: var(--good); font-style: normal; font-weight: 600; }
+.sig {
+  font-family: var(--mono); font-size: .8rem; color: var(--accent-ink);
+  background: var(--code-bg); border-radius: 6px;
+  padding: .45rem .8rem; margin: 1.1rem 0 .4rem; display: block; overflow-x: auto;
+}
+
+/* ================= LINKS ================= */
+a.wiki { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-underline-offset: 3px; }
+a.wiki:hover { color: var(--accent-ink); text-decoration-style: solid; }
+a.x { color: var(--accent-ink); }
+a.ext::after { content: " ↗"; font-size: .75em; color: var(--muted); }
+
+/* ================= CALLOUTS ================= */
+.note, .warn, .tip {
+  border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 8px 8px 0;
+  padding: .85rem 1.1rem; margin: 1.1rem 0 1.4rem; font-size: .93rem;
+}
+.note p, .warn p, .tip p { margin: .3rem 0 0; }
+.warn { border-left-color: var(--warn); }
+.tip { border-left-color: var(--good); }
+.note .t, .warn .t, .tip .t {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent-ink); display: block;
+}
+.warn .t { color: var(--warn); }
+.tip .t { color: var(--good); }
+
+/* ================= TABLES ================= */
+.tablewrap { overflow-x: auto; margin: 1.1rem 0 1.4rem; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; font-family: var(--display); margin: 0; }
+th {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+  text-align: left; color: var(--muted); padding: .6rem .9rem;
+  border-bottom: 1px solid var(--line); background: var(--surface);
+}
+td { padding: .55rem .9rem; border-bottom: 1px solid var(--row-line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.apitable td:first-child code { white-space: nowrap; }
+
+/* ================= MISC COMPONENTS ================= */
+dl.gloss dt { font-family: var(--mono); font-size: .9rem; font-weight: 600; margin-top: 1.1rem; color: var(--ink); }
+dl.gloss dd { margin: .15rem 0 0; }
+details {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: .6rem 1rem; margin: .9rem 0 1.2rem;
+}
+details summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: .92rem; }
+details[open] summary { margin-bottom: .5rem; }
+.missing-fragment { color: var(--bad); border: 1px dashed var(--bad); padding: 1rem; border-radius: 8px; }
+
+/* ================= WIKIPEDIA-STYLE CITATIONS ================= */
+sup.ref { font-size: .68em; line-height: 0; }
+sup.ref a {
+  font-family: var(--mono); color: var(--accent-ink); font-weight: 600;
+  padding: 0 .08em; border-radius: 3px; text-decoration: none;
+}
+sup.ref a:hover { background: var(--code-inline); }
+ol.references { font-size: .84rem; color: var(--muted); padding-left: 1.7rem; }
+ol.references li { margin: .4rem 0; scroll-margin-top: 126px; }
+ol.references li a { overflow-wrap: anywhere; }
+.backrefs { margin-right: .4rem; user-select: none; font-family: var(--mono); }
+.backrefs a { color: var(--accent-ink); font-weight: 600; font-size: .8em; font-style: italic; text-decoration: none; }
+.backrefs .up { color: var(--muted); font-style: normal; }
+.flashtarget { background: var(--flash); transition: background 1.4s ease-out; border-radius: 4px; }
+#refpop {
+  position: absolute; z-index: 90; max-width: 460px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem;
+  font-size: .82rem; line-height: 1.55; box-shadow: 0 12px 34px var(--shadow);
+  display: none; color: var(--muted);
+}
+#refpop a { color: var(--accent-ink); }
+
+/* ================= FOOTER ================= */
+footer {
+  border-top: 1px solid var(--line); margin-top: 3rem;
+  padding: 1.6rem 1.4rem 2.4rem; font-size: .85rem; color: var(--muted);
+  font-family: var(--display);
+}
+footer .finner { max-width: 76ch; margin: 0 auto; }
+footer a { color: var(--muted); }
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.75rem; }
+  .hrow { padding: .5rem .8rem 0; gap: .45rem; }
+  .search input { width: 130px; }
+  main { padding: 1.2rem .95rem 4rem; }
+  nav.subtabs { top: 108px; }
+  ul.toc { columns: 1; }
+  #refpop { max-width: 88vw; }
+}
+@media print {
+  header, nav.subtabs, footer, .copy, #refpop, .search, .themes { display: none; }
+  .pane { display: block !important; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">Outage <span class="bx">· gameplay blueprint</span></div>
+    <div class="spacer"></div>
+    <div class="search">
+      <input id="searchbox" type="search" placeholder="Search sections…" autocomplete="off">
+      <div class="results" id="searchresults"></div>
+    </div>
+    <div class="themes" id="themes">
+      <button data-t="dark">Dark</button>
+      <button data-t="midnight">Midnight</button>
+      <button data-t="studio">Studio</button>
+      <button data-t="light">Light</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<nav class="subtabs" id="subtabs"><div class="srow" id="subrow"></div></nav>
+
+<main id="main">
+  <div data-pane="overview/start"><!-- @include overview/start --></div>
+  <div data-pane="overview/pillars"><!-- @include overview/pillars --></div>
+  <div data-pane="overview/loop"><!-- @include overview/loop --></div>
+
+  <div data-pane="cycle/power"><!-- @include cycle/power --></div>
+  <div data-pane="cycle/dark"><!-- @include cycle/dark --></div>
+  <div data-pane="cycle/light"><!-- @include cycle/light --></div>
+
+  <div data-pane="systems/kill"><!-- @include systems/kill --></div>
+  <div data-pane="systems/downed"><!-- @include systems/downed --></div>
+  <div data-pane="systems/evidence"><!-- @include systems/evidence --></div>
+  <div data-pane="systems/identity"><!-- @include systems/identity --></div>
+
+  <div data-pane="resolution/voting"><!-- @include resolution/voting --></div>
+
+  <div data-pane="roles/framework"><!-- @include roles/framework --></div>
+
+  <div data-pane="reference/comparison"><!-- @include reference/comparison --></div>
+  <div data-pane="reference/open"><!-- @include reference/open --></div>
+
+</main>
+
+<div id="refpop"></div>
+
+<footer><div class="finner">
+  <!-- @include footer -->
+</div></footer>
+
+<script>
+/* ================= NAV CONFIG ================= */
+const NAV = [
+  ["overview", "Overview", [["start","Start Here"],["pillars","Design Pillars"],["loop","The Round Loop"]]],
+  ["cycle", "The Cycle", [["power","Power &amp; Outages"],["dark","Dark Phase"],["light","Light Phase"]]],
+  ["systems", "Systems", [["kill","The Kill"],["downed","Downed &amp; Rescue"],["evidence","Evidence &amp; Testimony"],["identity","Identity &amp; Light"]]],
+  ["resolution", "Resolution", [["voting","Voting &amp; Win Conditions"]]],
+  ["roles", "Roles", [["framework","Role Framework"]]],
+  ["reference", "Reference", [["comparison","Versus MAFIA"],["open","Open Questions"]]],
+  ["all", "All", []],
+];
+
+const tabsEl = document.getElementById("tabs");
+const subrowEl = document.getElementById("subrow");
+const mainEl = document.getElementById("main");
+let cur = { tab: "overview", sub: "start" };
+
+function firstSub(tab) { const n = NAV.find(x => x[0] === tab); return n && n[2].length ? n[2][0][0] : null; }
+
+function render() {
+  tabsEl.innerHTML = "";
+  for (const [key, label] of NAV.map(n => [n[0], n[1]])) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.className = key === cur.tab ? "on" : "";
+    b.setAttribute("aria-selected", key === cur.tab ? "true" : "false");
+    b.onclick = () => go(key === "all" ? "all" : key + "/" + firstSub(key));
+    tabsEl.appendChild(b);
+  }
+  subrowEl.innerHTML = "";
+  const nav = NAV.find(x => x[0] === cur.tab);
+  if (nav && nav[2].length) {
+    for (const [skey, slabel] of nav[2]) {
+      const b = document.createElement("button");
+      b.textContent = slabel;
+      b.className = skey === cur.sub ? "on" : "";
+      b.setAttribute("aria-selected", skey === cur.sub ? "true" : "false");
+      b.onclick = () => go(cur.tab + "/" + skey);
+      subrowEl.appendChild(b);
+    }
+  }
+  document.body.classList.toggle("show-all", cur.tab === "all");
+  for (const pane of mainEl.children) {
+    const id = pane.getAttribute("data-pane");
+    pane.className = "pane" + ((cur.tab === "all" || id === cur.tab + "/" + cur.sub) ? " on" : "");
+  }
+}
+
+function go(path, anchor) {
+  location.hash = "#" + path + (anchor ? "//" + anchor : "");
+}
+
+function flash(el) {
+  el.classList.remove("flashtarget");
+  void el.offsetWidth;
+  el.classList.add("flashtarget");
+  setTimeout(() => el.classList.remove("flashtarget"), 1500);
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || "overview/start";
+  const [path, anchor] = h.split("//");
+  const [tab, sub] = path.split("/");
+  if (tab === "all") { cur = { tab: "all", sub: null }; }
+  else {
+    const nav = NAV.find(x => x[0] === tab);
+    cur = nav ? { tab, sub: (nav[2].some(s => s[0] === sub) ? sub : firstSub(tab)) } : { tab: "overview", sub: "start" };
+  }
+  render();
+  if (anchor) {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(anchor);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); flash(el); }
+    });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
+}
+window.addEventListener("hashchange", route);
+
+/* wiki/cross links: <a data-go="tab/sub//anchor"> */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-go]");
+  if (!a) return;
+  e.preventDefault();
+  location.hash = "#" + a.getAttribute("data-go");
+});
+
+/* in-pane anchor links (citations, backlinks, toc): scroll without disturbing the router */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]:not([data-go])');
+  if (!a || a.closest(".search")) return;
+  const id = decodeURIComponent(a.getAttribute("href").slice(1));
+  const el = document.getElementById(id);
+  if (el) {
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    flash(el);
+  }
+});
+
+/* ================= THEMES ================= */
+const themesEl = document.getElementById("themes");
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("rvs-theme", t); } catch (e) {}
+  for (const b of themesEl.children) {
+    b.className = b.getAttribute("data-t") === t ? "on" : "";
+    b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false");
+  }
+}
+themesEl.addEventListener("click", e => { if (e.target.dataset.t) setTheme(e.target.dataset.t); });
+setTheme((() => { try { return localStorage.getItem("rvs-theme") || "dark"; } catch (e) { return "dark"; } })());
+
+/* ================= LUAU HIGHLIGHTER ================= */
+const KW = new Set(["local","function","end","if","then","else","elseif","for","in","while","do","repeat","until","return","break","continue","and","or","not","true","false","nil","type","export","self"]);
+const BUILTIN = new Set(["game","workspace","script","Instance","Vector3","CFrame","Color3","BrickColor","task","print","warn","require","table","math","string","buffer","bit32","pcall","xpcall","typeof","type","tostring","tonumber","ipairs","pairs","next","select","assert","error","setmetatable","getmetatable","unpack","os","tick","coroutine","Enum","UDim2","UDim","Region3","Ray","RaycastParams","OverlapParams","TweenInfo","NumberRange","NumberSequence","ColorSequence","PhysicalProperties","Players","RunService","ReplicatedStorage","ServerScriptService","ServerStorage","StarterPlayer","UserInputService","ContextActionService","PhysicsService","HttpService","DataStoreService","MemoryStoreService","MessagingService","TweenService","CollectionService","SoundService","GuiService","VRService","vector"]);
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function highlightLuau(src) {
+  let out = "", i = 0;
+  const n = src.length;
+  while (i < n) {
+    const rest = src.slice(i);
+    let m;
+    if ((m = rest.match(/^--\[(=*)\[[\s\S]*?\]\1\]/))) {
+      out += `<span class="tok-com">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^--[^\n]*/))) {
+      const cls = /^--\s*>/.test(m[0]) ? "tok-out" : "tok-com";
+      out += `<span class="${cls}">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^(["'])(?:\\.|(?!\1).)*\1/))) {
+      out += `<span class="tok-str">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^`(?:\\.|[^`])*`/))) {
+      out += `<span class="tok-str">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^\[(=*)\[[\s\S]*?\]\1\]/))) {
+      out += `<span class="tok-str">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^0[xX][0-9a-fA-F_]+|^\d[\d_]*\.?[\d_]*(?:[eE][+-]?\d+)?/))) {
+      out += `<span class="tok-num">${esc(m[0])}</span>`; i += m[0].length; continue;
+    }
+    if ((m = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/))) {
+      const w = m[0];
+      const nextCh = src.slice(i + w.length).match(/^\s*[({"'`]/);
+      let cls = null;
+      if (KW.has(w)) cls = "tok-kw";
+      else if (BUILTIN.has(w)) cls = "tok-builtin";
+      else if (nextCh) cls = "tok-fn";
+      out += cls ? `<span class="${cls}">${esc(w)}</span>` : esc(w);
+      i += w.length; continue;
+    }
+    out += esc(src[i]); i++;
+  }
+  return out;
+}
+
+for (const pre of document.querySelectorAll("pre.code")) {
+  const code = pre.querySelector("code");
+  if (code) code.innerHTML = highlightLuau(code.textContent);
+  const btn = document.createElement("button");
+  btn.className = "copy"; btn.textContent = "copy";
+  btn.onclick = () => {
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      btn.textContent = "copied!"; setTimeout(() => (btn.textContent = "copy"), 1200);
+    });
+  };
+  pre.appendChild(btn);
+}
+
+/* ================= TABLE WRAPPING ================= */
+for (const t of document.querySelectorAll("main table")) {
+  if (t.closest(".tablewrap")) continue;
+  const wrap = document.createElement("div");
+  wrap.className = "tablewrap";
+  t.parentNode.insertBefore(wrap, t);
+  wrap.appendChild(t);
+}
+
+/* ================= SECTION NUMBERING (per pane) + ALL-VIEW HEADERS ================= */
+for (const pane of mainEl.children) {
+  const id = pane.getAttribute("data-pane");
+  const head = document.createElement("div");
+  head.className = "allhead";
+  const nav = NAV.find(x => x[0] === id.split("/")[0]);
+  const sub = nav ? nav[2].find(s => s[0] === id.split("/")[1]) : null;
+  head.textContent = (nav ? nav[1] : "") + (sub ? " — " + sub[1] : "");
+  pane.prepend(head);
+  let n = 0;
+  for (const h of pane.querySelectorAll("h2")) {
+    n++;
+    const s = document.createElement("span");
+    s.className = "snum"; s.textContent = n + " ·";
+    h.prepend(s);
+  }
+}
+
+/* ================= WIKIPEDIA-STYLE CITATION MACHINERY ================= */
+/* Backlinks: each <ol class="references"> <li id=…> gets ↑ a b c links back to its citing sups */
+(() => {
+  const citesByTarget = {};
+  let backSeq = 0;
+  for (const a of document.querySelectorAll("sup.ref a[href^='#']")) {
+    const id = a.getAttribute("href").slice(1);
+    if (!a.id) a.id = "backref-" + (++backSeq);
+    (citesByTarget[id] = citesByTarget[id] || []).push(a.id);
+  }
+  const letters = "abcdefghijklmnopqrstuvwxyz";
+  for (const [id, backs] of Object.entries(citesByTarget)) {
+    const li = document.getElementById(id);
+    if (!li || !li.closest("ol.references")) continue;
+    const span = document.createElement("span");
+    span.className = "backrefs";
+    if (backs.length === 1) {
+      span.innerHTML = `<a href="#${backs[0]}" title="Jump to citation"><span class="up">↑</span></a>`;
+    } else {
+      span.innerHTML = `<span class="up">↑</span> ` + backs.map((b, i) =>
+        `<a href="#${b}" title="Jump to citation ${i + 1}">${letters[i] || i + 1}</a>`).join(" ");
+    }
+    li.prepend(span);
+  }
+})();
+
+/* Hover previews of references, wikipedia-style */
+(() => {
+  const pop = document.getElementById("refpop");
+  let hideTimer = null;
+  function show(a) {
+    const id = a.getAttribute("href").slice(1);
+    const li = document.getElementById(id);
+    if (!li) return;
+    const clone = li.cloneNode(true);
+    const br = clone.querySelector(".backrefs");
+    if (br) br.remove();
+    pop.innerHTML = clone.innerHTML;
+    pop.style.display = "block";
+    const r = a.getBoundingClientRect();
+    const popW = Math.min(460, window.innerWidth * 0.88);
+    let x = window.scrollX + r.left - 20;
+    if (x + popW > window.scrollX + window.innerWidth - 12) x = window.scrollX + window.innerWidth - popW - 12;
+    pop.style.left = Math.max(window.scrollX + 8, x) + "px";
+    pop.style.top = (window.scrollY + r.bottom + 8) + "px";
+  }
+  function scheduleHide() { hideTimer = setTimeout(() => { pop.style.display = "none"; }, 220); }
+  document.addEventListener("mouseover", e => {
+    const a = e.target.closest("sup.ref a");
+    if (a) { clearTimeout(hideTimer); show(a); }
+    else if (e.target.closest("#refpop")) { clearTimeout(hideTimer); }
+    else if (pop.style.display === "block") { scheduleHide(); }
+  });
+})();
+
+/* ================= SEARCH ================= */
+const searchIndex = [];
+for (const pane of mainEl.children) {
+  const paneId = pane.getAttribute("data-pane");
+  for (const h of pane.querySelectorAll("h1, h2, h3, h4")) {
+    const txt = h.textContent.replace(/^\d+\s·\s*/, "");
+    let bodyText = "";
+    let el = h.nextElementSibling;
+    while (el && !/^H[1234]$/.test(el.tagName) && bodyText.length < 400) {
+      bodyText += " " + el.textContent; el = el.nextElementSibling;
+    }
+    searchIndex.push({ paneId, anchor: h.id || null, title: txt, body: bodyText.toLowerCase(), tl: txt.toLowerCase() });
+  }
+}
+const sbox = document.getElementById("searchbox");
+const sres = document.getElementById("searchresults");
+sbox.addEventListener("input", () => {
+  const q = sbox.value.trim().toLowerCase();
+  sres.innerHTML = "";
+  if (q.length < 2) { sres.className = "results"; return; }
+  const hits = searchIndex
+    .map(it => ({ it, score: (it.tl.includes(q) ? 10 : 0) + (it.body.includes(q) ? 2 : 0) }))
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 12);
+  for (const { it } of hits) {
+    const a = document.createElement("a");
+    a.href = "#" + it.paneId + (it.anchor ? "//" + it.anchor : "");
+    const navi = NAV.find(x => x[0] === it.paneId.split("/")[0]);
+    a.innerHTML = esc(it.title) + "<small>" + esc(navi ? navi[1] : "") + " › " + esc(it.paneId.split("/")[1] || "") + "</small>";
+    a.onclick = () => { sres.className = "results"; sbox.value = ""; };
+    sres.appendChild(a);
+  }
+  sres.className = hits.length ? "results open" : "results";
+});
+document.addEventListener("click", e => { if (!e.target.closest(".search")) sres.className = "results"; });
+
+route();
+</script>
+</body>
+</html>

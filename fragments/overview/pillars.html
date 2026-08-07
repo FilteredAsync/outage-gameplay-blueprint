@@ -1,0 +1,81 @@
+<p class="eyebrow">OVERVIEW · THE ARGUMENT</p>
+<h1>Design pillars</h1>
+<p class="kicker">Everything else in this document is downstream of a single decision: the crowd must become the most dangerous place in the game rather than the safest, and it must become dangerous without anyone being punished for standing in it.</p>
+
+<ul class="toc">
+  <li><a href="#pl-huddle">The huddle is not a bug</a></li>
+  <li><a href="#pl-punishment">A stick aimed at the wrong player</a></li>
+  <li><a href="#pl-inversion">The crowd becomes the most dangerous place</a></li>
+  <li><a href="#pl-primacy">Why the first pillar carries the weight</a></li>
+  <li><a href="#pl-centre">Parts, and centres of gravity</a></li>
+</ul>
+
+<h2 id="pl-huddle">The huddle is not a bug</h2>
+
+<p>Every 3D social deduction game converges on the same picture within a few rounds of play: fifteen players walking as one clump, a wall of flashlights pointed the same direction, nobody willing to be the one who turns a corner alone. This is usually described as passivity, or as players refusing to engage with the game they were given. It is neither. Huddling is dominant, and it is dominant for reasons that live in the ruleset rather than in the players.</p>
+
+<p>Two properties produce it. The first is that <strong>identification is free and certain</strong>. When names render above heads and every player is issued a flashlight, each member of a group is a sensor with perfect resolution. The crowd becomes a mutual surveillance network: to kill inside it, the killer must perform a visible, attributable act in front of a dozen witnesses who already know exactly who they are. The murder is not deduced afterwards, it is <em>watched</em>, and the discussion that follows is a formality. Under those conditions the group is close to invulnerable, and no amount of atmosphere will convince a player to leave it.</p>
+
+<p>The second property is that <strong>nothing competes with grouping</strong>. If the town's only objective is to survive the night and vote correctly in the morning, then standing in a clump costs nothing at all: no work goes undone, no ground goes uncovered. A dominant strategy with a price is a design tension; a dominant strategy that is also free is simply the game.</p>
+
+<p>MAFIA supplies a clean illustration of both. Every player carries a flashlight through the night phase, and the map is free-roam with nobody frozen in place.<sup class="ref"><a href="#pl-note-1">[1]</a></sup> Player names render above heads, so the shooter is obvious the instant the shot is seen — observed in play, and the single most consequential detail in their night loop. Their town has no objective beyond eliminating the Evil roles and surviving to do it,<sup class="ref"><a href="#pl-note-2">[2]</a></sup> and the day is a sixty-second discussion followed by a thirty-second vote.<sup class="ref"><a href="#pl-note-3">[3]</a></sup> Nothing there charges the town for clumping. Nor is this an accident that slipped past the designers — their own wiki advises the Town to "stay in big groups… if you are alone, RUN."<sup class="ref"><a href="#pl-note-1">[1]</a></sup> The strategy guide endorses the behaviour players complain about, because given the rules, the guide is correct.</p>
+
+<h2 id="pl-punishment">A stick aimed at the wrong player</h2>
+
+<p>The predictable result is a stalemate: the town clumps, the killer cannot safely act, and nights pass with nothing happening. MAFIA's fix is an anti-stall rule. If the Mafia fails to kill for two consecutive nights, the Mafia member with the fewest kills is automatically eliminated during the day.<sup class="ref"><a href="#pl-note-4">[4]</a></sup></p>
+
+<p>This is the most instructive mistake in the competitor. The stalemate is produced by the town's behaviour and by free identification; the penalty lands on the killer. Three things follow.</p>
+
+<p>It punishes the player who is playing correctly: declining to walk a knife into a lit, name-tagged crowd is a good read of a bad situation, and the rule converts that read into a death sentence. It fails to touch the cause, since the huddle remains free and the incentive that generated the stalemate survives intact. All it changes is the killer's risk calculus, forcing a gamble they know is bad — the most reliable generator of the complaint that a game is unfair. And the elimination is information the town did not earn: a player is removed by the ruleset rather than by deduction, so the deduction game is partly resolved by a timer. Choosing the victim by fewest kills compounds it, quietly rewarding racing your own teammate over coordinating with them.</p>
+
+<p>The principle Outage takes from this: when incentives produce a boring equilibrium, you can penalise the players who reach it or remove the reason it was optimal. Penalties are cheap, and they generate exactly the complaints observed, because the penalised player did nothing wrong. Removing the reason is harder, and is the only approach that produces new play.</p>
+
+<h2 id="pl-inversion">The crowd becomes the most dangerous place</h2>
+
+<p>Outage inverts the incentive rather than penalising the outcome. The inversion has three parts, given here in order of importance — the ordering is itself a design decision, not a list.</p>
+
+<h3 id="pl-inv-objective">1. Grouping loses the town the game — not the killer</h3>
+
+<p>The town's objective is restoring power, and restoration requires <strong>simultaneous actions in physically separated places</strong>. A fifteen-player clump can hold one station indefinitely and will still lose, because the generator drains while they stand there and the dark wins on a timer. The huddle does not become forbidden or costly; it becomes <em>ineffective</em>. It fails on its own terms. What makes this bite is that <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge is a finite match resource</a>, spent by restoration, by holding lights on, and by <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">calling a vote</a>.</p>
+
+<h3 id="pl-inv-crowd">2. The crowd is the best place to kill</h3>
+
+<p>With <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a> and a kill that requires physical approach, a crowd in the dark is bodies everywhere and nobody certain who is beside them. The surveillance network inverts into cover: the same density that made identification trivial now makes a silhouette at arm's length genuinely ambiguous. It also makes the kill's <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating cost</a> a real decision rather than an accounting rule; a flat cooldown, in a crowd this dense, would collapse into a wipe.</p>
+
+<h3 id="pl-inv-sabotage">3. The killer manufactures isolation</h3>
+
+<p>Rather than waiting at the edge of the map for someone to wander off, the killer produces separation actively — triggering an outage early, holding one open, cutting a route, forcing the group to split to cover work it cannot skip. The killer becomes an agent in the town's logistics problem rather than a predator loitering outside it.</p>
+
+<h2 id="pl-primacy">Why the first pillar carries the weight</h2>
+
+<p>The second and third parts are amplifiers. They raise the price of clumping, but a disciplined lobby can decide to pay it: accept the occasional stab in the dark, stay together, grind the round out. Only the split objective makes the huddle lose outright, and it does so with three properties the anti-stall rule cannot match.</p>
+
+<p><strong>Nobody is punished.</strong> No player is eliminated by a rule for a decision another faction made. The clump is legal, always available, and simply insufficient.</p>
+
+<p><strong>The failure is legible from inside.</strong> Players watching the charge drain while they stand in a corridor together do not need the rules explained; they can see the loss arriving, and why.</p>
+
+<p><strong>The remedy is social-deduction content.</strong> The town must break itself up voluntarily and argue about who goes where. Who takes the far station alone, who pairs with whom, who volunteered a little too quickly for the room with no witnesses — that argument is the game, generated by the objective rather than scripted into a discussion timer. It is the strongest differentiator in this design: MAFIA's town has no objective at all beyond surviving and voting, so it has nothing to argue about except accusations.</p>
+
+<div class="note warn"><span class="t">Watch out</span><p>Station count, the simultaneity window, and starting generator charge are all unresolved. The pillar only holds if a clump genuinely cannot cover the work — too few stations and the huddle splits in half and stays safe; too many and the town shatters into isolated individuals with no social layer left. Prototype station count against player count, second in priority only to the <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleed-out timer</a>.</p></div>
+
+<h2 id="pl-centre">Parts, and centres of gravity</h2>
+
+<p>A design cannot be defended on the novelty of its parts, and this one should not try. Darkness is already contested territory in MAFIA: their Mafia buys the EMP Device perk, which kills every flashlight on the map twice per night with a five-second reactivation cooldown, and Town answers with a separate purchased perk granting brief vision in the dark.<sup class="ref"><a href="#pl-note-5">[5]</a></sup> Forensic investigation is there too — their Detective is not an alignment oracle but a scanning role, resolving a footprint to its owner and drawing an arrow to that player's current position.<sup class="ref"><a href="#pl-note-6">[6]</a></sup> Even not playing as your Roblox avatar is theirs already; players wear purchased disguises.<sup class="ref"><a href="#pl-note-7">[7]</a></sup> Any pitch resting on inventing blackouts, evidence, or replaced avatars is simply false.</p>
+
+<p>The honest differences are differences of <em>centrality, certainty, and ownership</em>. Their darkness is a purchasable, timed, twice-per-night tactical state layered on a lit game; here it is the default condition of the world and the thing both factions organise around. Their forensic scan resolves to certainty plus a live position arrow — an answer — while the evidence in this design stays partial and contestable, which is what makes testimony, and lying about testimony, the social material. Their disguises are shop inventory and, decisively, they render nameplates, so the disguise is flavour; here the outfit is assembled by the player from a catalogue and <em>is</em> the identification mechanism.</p>
+
+<p>Which resolves into the sentence worth keeping. MAFIA's centre of gravity is <strong>watching the kill happen in first person</strong> — the aim, the flash, the body on the floor where it fell, and the argument afterwards about what everyone saw. Outage's centre of gravity is <strong>darkness and uncertain identity</strong>: not what you saw, but the fact that you could not quite see it, and cannot quite say who it was. Two games can share a genre, a platform, an audience and half a mechanics list and still be about different things; the centre decides whether a player has reason to play both.</p>
+
+<p>One caution against reading that as sufficient. The same team's earlier version of MAFIA was the same concept, worse executed and far worse received; the remake sits at 96.8% approval across more than 62 million visits.<sup class="ref"><a href="#pl-note-8">[8]</a></sup> A different centre of gravity earns the right to exist. It does not earn the audience — the <a class="x" data-go="reference/comparison" href="#reference/comparison">comparison page</a> carries that record in full.</p>
+
+<h2 id="pl-references">References</h2>
+<ol class="references">
+  <li id="pl-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Day_Phase">"Day Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-4"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Mechanics">"Mechanics"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-5"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-6"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Detective">"Detective"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-7"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Gamepasses">"Gamepasses"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pl-note-8"><a class="ext" href="https://www.roblox.com/games/113232329524315/MAFIA">"MAFIA"</a>. Roblox. TOPLINE STUDIOS INC. Retrieved August 2026.</li>
+</ol>

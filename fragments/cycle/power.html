@@ -1,0 +1,83 @@
+<p class="eyebrow">THE CYCLE · POWER AND OUTAGES</p>
+<h1>Power &amp; outages</h1>
+<p class="kicker">Power is not the setting for the match — it is the resource both factions play for, the switch that gates every ability, and the reason a huddle loses.</p>
+
+<ul class="toc">
+  <li><a class="x" data-go="cycle/power//pw-outage" href="#cycle/power//pw-outage">What an outage is</a></li>
+  <li><a class="x" data-go="cycle/power//pw-rejected" href="#cycle/power//pw-rejected">The rejected design</a></li>
+  <li><a class="x" data-go="cycle/power//pw-trigger" href="#cycle/power//pw-trigger">Killer influence at a traceable cost</a></li>
+  <li><a class="x" data-go="cycle/power//pw-restoration" href="#cycle/power//pw-restoration">Restoration and separation</a></li>
+  <li><a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">Generator charge</a></li>
+  <li><a class="x" data-go="cycle/power//pw-open" href="#cycle/power//pw-open">Open questions</a></li>
+</ul>
+
+<h2 id="pw-outage">What an outage is</h2>
+
+<p>An outage is the state of the world in which the building's power is off — not a lighting preset and not a timer label. When power drops the map falls back to whatever light players are carrying or have placed, which by design is never enough to cover it. Sightlines collapse to a few metres, and identity collapses with them, because there are <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a> and a silhouette in a corridor is a silhouette, not a name.</p>
+
+<p>The outage is also the ability gate. Abilities key off the power state rather than a phase clock: in the <a class="x" data-go="cycle/dark" href="#cycle/dark">dark</a> the killer's toolkit is live and investigative work is dead; in the <a class="x" data-go="cycle/light" href="#cycle/light">light</a> forensics and restoration labour are live and offensive abilities are dead. The power state is not layered over a round structure — it <em>is</em> the round structure, which is why control of the outage is the most load-bearing decision in the design.</p>
+
+<p>The honest comparison is narrow. Darkness is already contested territory in this genre: MAFIA's Mafia can buy the EMP Device perk, which kills every flashlight on the map twice per night with a five-second reactivation cooldown, while the Town can buy Adapted Eyesight for 2.5 seconds of vision in the dark.<sup class="ref"><a href="#pw-note-1">[1]</a></sup> Every player there carries a flashlight into a night of up to ninety seconds.<sup class="ref"><a href="#pw-note-2">[2]</a></sup> Outage does not invent the blackout; the difference is centrality. There, darkness is a purchased, timed, twice-per-night tactical state layered over a lit game. Here it is the default condition of the world and the thing both factions organise around.</p>
+
+<h2 id="pw-rejected">The rejected design: outages on a pure schedule</h2>
+
+<p>The obvious first draft is a fixed cycle — ninety seconds of light, sixty of dark, repeat. It is rejected for two reasons that recur whenever someone proposes simplifying the system. First, a pure schedule is day and night with a new coat of paint: if the lights go out at a time nobody chose, the outage carries no information, and every blackout is identical to every other. The whole value of building around power is that the power state can be <em>caused</em>, and a caused event is evidence.</p>
+
+<p>Second, and worse, a pure schedule makes the killer a passenger. The condition under which they may act at all arrives on rails they do not control, and their play degenerates into waiting for a bell and then sprinting. A killer who cannot manufacture their own opportunity cannot <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">manufacture isolation</a> either, which is the third leg of the core inversion. Scheduled darkness is a stage; the design needs darkness to be a move.</p>
+
+<h2 id="pw-trigger">Killer influence, at a traceable cost</h2>
+
+<p>The adopted design gives the outage a base cycle the killer can bend. Power fails periodically on its own, so the world has a rhythm the town can plan around, and on top of that rhythm the killer has two verbs: <strong>trigger early</strong>, pulling an outage forward before the cycle would deliver it, and <strong>hold open</strong>, keeping the dark running past the point restoration would have ended it.</p>
+
+<p>Both verbs cost, and the cost is paid in <em>information</em> rather than a stat penalty — the same principle that governs the finisher in the <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleed-out race</a>. An early trigger is a physical act at a physical place, so it produces a location, a moment, and an absence: somebody was not where they said they were when the lights went. The proposed trace has three layers, each recoverable in the following light phase — a <em>place</em> (which junction was pulled), a <em>time</em> (outages are timestamped against the cycle, so "early" is measurable rather than felt), and a <em>signature</em> at the panel itself.</p>
+
+<p>The consequence is the sentence the system exists to produce: <strong>the blackout is itself evidence</strong>. An outage arriving thirty seconds early, immediately after four people watched a fifth walk off toward the east wing, is an accusation with a shape. It is not proof — nothing here produces proof — but it is the partial, contestable material testimony is built from. The killer buys a kill window and pays with a timestamp, and judging that trade is the most interesting decision the role owns.</p>
+
+<p>Holding an outage open is the same trade at a steeper rate: it denies the town a restoration they had already earned, and the town can tell a restoration that failed for want of hands from one that was suppressed.</p>
+
+<h2 id="pw-restoration">Restoration: the mechanism that makes huddling lose</h2>
+
+<p>Restoring power requires <strong>simultaneous inputs at physically separated stations</strong>. This one rule converts the town's instinct to clump into a losing line of play without punishing anyone for clumping: the objective cannot be completed by a group standing in one room. There is no anti-stall stick, no forced elimination, no timer that kills someone for inactivity — the huddle fails on its own terms and loses to the dark. The town must break itself up voluntarily, and the argument about <em>who goes where</em> is free social-deduction content no other system has to generate.</p>
+
+<p>Separation therefore has to be real rather than nominal. Two stations twenty metres apart in the same hall split the group into halves that can still watch each other, satisfying the rule without obeying it. Separation is enforced by geometry, which makes map layout a gameplay system rather than an art task.</p>
+
+<h3 id="pw-geometry">Station geometry</h3>
+
+<p>Four properties of the layout have to be specified per map, all four starting points rather than decisions. <strong>Count:</strong> place more stations than any restoration requires — say five placed, three needed, with the required set rotating. A fixed set becomes a memorised patrol route by the third match; rotation forces the town to re-argue the split and denies the killer a guaranteed ambush point.</p>
+
+<p><strong>Spacing</strong> is measured in seconds, not metres: traversal time between any two stations, weighed against the <a class="x" data-go="systems/downed//dn-bleedout" href="#systems/downed//dn-bleedout">bleed-out window</a>. Stations should sit far enough apart that a player struck at one cannot be reached from another before the timer expires unless a teammate commits at once and abandons their post: saving a life costs the restoration.</p>
+
+<p><strong>Sightlines</strong> should be <em>partial</em>. The right amount of information one station has about another is "someone is there and the terminal is live", never "that is the player in the red jacket". A lit station reads across the map as a glow and a state indicator — presence without identity. Fully blind stations make the split feel like isolation punishment; fully visible ones rebuild the huddle at range.</p>
+
+<p><strong>Headcount</strong> is undecided. Require too few and two players can quietly win while the rest huddle elsewhere; require too many and a late-match town that has lost players cannot restore at all, handing the killer a win by arithmetic. A starting point is three simultaneous inputs, scaling down as the living population falls so restoration stays achievable at parity.</p>
+
+<h2 id="pw-charge">Generator charge</h2>
+
+<p>Generator charge is a <strong>finite match resource</strong>: it does not regenerate, it does not refill between phases, and there is one pool for the whole town. It is spent three ways.</p>
+
+<table>
+  <tr><th>Spent on</th><th>Why it costs</th><th>Who decides</th></tr>
+  <tr><td>Restoration</td><td>Bringing the grid back up draws down the reserve that keeps it up</td><td>The town, collectively</td></tr>
+  <tr><td>Holding the lights on</td><td>Every second of light phase is consumption; safety has a burn rate</td><td>The town, by not letting the dark return</td></tr>
+  <tr><td>Calling a vote</td><td>A vote forces the lights on and draws charge to do it</td><td>Whoever calls it</td></tr>
+</table>
+
+<p>Because the killer can win by <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">running the generator to zero</a> as well as by reaching parity, every town action is an expenditure against the town's own victory condition. The killer never drains the reserve directly; they make the town drain it — by forcing restorations, by making the dark frightening enough that the town buys light it does not need, and by generating the suspicion that calls votes.</p>
+
+<p>The squeeze this produces is the point. <strong>Every vote is power not spent on winning.</strong> "Let's just skip and see" acquires a price the whole town pays, and an accusation has to clear a bar: is this person suspicious enough to be worth a measurable fraction of the fuel we need to survive? A town that votes on every scream ends up in a brightly lit building with an empty generator; a town that never votes leaves the killer among them. Both are losses.</p>
+
+<p>The same squeeze disciplines the light phase. Light is not a rest state, it is the expensive state, and a town that lingers in it because it feels safe is spending its win condition on comfort.</p>
+
+<h2 id="pw-open">Open questions</h2>
+
+<div class="note warn"><span class="t">Watch out</span><p><strong>Trigger costs are unpriced.</strong> What an early trigger costs the killer — exposure radius, recovery time, how legible the timestamp is next light phase — decides whether the killer plays aggressively or hoards the ability. Price it after the first playable dark phase, not before.</p></div>
+
+<div class="note warn"><span class="t">Watch out</span><p><strong>Charge budget per match is undecided.</strong> The reserve sets how many restorations and votes a match contains, and therefore round length. It cannot be tuned independently of <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">vote cost</a> or <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">kills per outage</a>; treat all three as one surface.</p></div>
+
+<div class="note warn"><span class="t">Watch out</span><p><strong>Whether outages retain any base cycle.</strong> The working design is a base cycle plus killer influence, but the alternative — outages occurring only when the killer causes them — is live. It makes every blackout maximally the killer's fault, at the risk of a passive killer stalling the match in permanent light. See the <a class="x" data-go="reference/open" href="#reference/open">open questions register</a>.</p></div>
+
+<h2 id="pw-references">References</h2>
+<ol class="references">
+  <li id="pw-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="pw-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

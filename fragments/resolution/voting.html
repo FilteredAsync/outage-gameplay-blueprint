@@ -72,28 +72,46 @@ there the killer's only verb is killing.</p>
 
 <div class="note warn"><span class="t">Watch out</span><p>Who may call a vote is undecided. Unilateral calling
 is simplest but lets one player spend a shared resource alone; requiring a second, or a threshold of bodies at
-a lit switch, fits the positional design below but adds a step that can be griefed by refusal. Decide it
-alongside the charge budget.</p></div>
+a lit switch, adds accountability but also a step that can be griefed by refusal. Decide it alongside the
+charge budget.</p></div>
 
-<h2 id="vt-physical">The vote is a position, not a click</h2>
+<h2 id="vt-physical">The vote is a gesture, revealed at once</h2>
 
-<p>Players vote by moving. Standing behind the accused, or stepping onto a marked section of floor, is the
-vote; there is no ballot UI to open. The reason is informational. A click-vote is atomic and invisible until
-the tally: the decision happens inside a menu, and the room only ever learns the result. A vote expressed as
-movement is public for its whole duration. Hesitation is visible — the player who walks halfway and stops, the
-pair who will not commit until the loudest player commits, the last-second switch as the count tips. Those are
-the richest tells in the genre, and a portrait grid deletes all of them.</p>
+<p>Voting is aimed &mdash; not clicked, and not walked. Each player&rsquo;s character raises an arm and points,
+tracking the mouse, and that gesture is the accusation. Beside it sits a portrait row carrying every living
+player, and after the count, the votes against each of them.</p>
 
-<p>Removing nameplates sharpens this rather than breaking it. You do not read a list of names; you read a
-crowd, by outfit and silhouette — three bodies behind the accused, one of them the red jacket who insisted all
-outage he was at the west station. Miscounting is possible and acceptable: the tally is what the room can see.
-And the charge bought the light that makes those positions readable, so the cost is not a tax to open a menu;
-it buys the visibility.</p>
+<p>An earlier draft made the vote positional: you voted by standing behind the accused. It is discarded because
+it fights the premise. In a game with <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a>,
+a ballot counted by working out which body stands behind which body is a ballot nobody can read. A directed
+gesture survives that &mdash; an arm aimed at a target is legible at a glance and at distance, where ambient
+body position is not.</p>
 
-<p>MAFIA already understands that a vote wants to be a place: their maps are built around a central voting area
-with sitting animations.<sup class="ref"><a href="#vt-note-2">[2]</a></sup> But sitting at their table is
-theatre wrapped around a click, whereas here the position <em>is</em> the ballot — so the marked floor must be
-large enough that bodies cannot deny it, and position locks at the buzzer.</p>
+<p><strong>The portrait is the player&rsquo;s assembled outfit, not a headshot.</strong> A small rendered figure
+in the jacket they are actually wearing, so the ballot speaks the same language as every accusation made in the
+dark. When a room has spent an outage arguing about the red jacket at the west station, the red jacket is what
+appears on the ballot. This is the one place in the design where identity is deliberately made unambiguous, and
+it is why the dressing room is a mechanical system rather than decoration.</p>
+
+<h3 id="vt-reveal">Nothing resolves until the buzzer</h3>
+
+<p>During the countdown every player aims privately. You see your own arm and your own highlighted target and
+nobody else&rsquo;s: no running tally, no counts, no indication of who is pointing where. When the timer reaches
+zero <strong>every arm snaps to its target simultaneously</strong> and the portraits resolve on top of it.</p>
+
+<p>The reveal is therefore not an interface updating. It is a room full of arms swinging at once, and reading in
+a single beat that four of them are aimed at you. That beat is the most dramatic moment in the round, and it
+costs nothing extra to build, because the arm rig must exist for aiming to work at all.</p>
+
+<p><strong>Lock-in is shown; the target is not.</strong> A player who has committed is marked &mdash; a flag on
+the portrait, or the arm raised and held vertical &mdash; so the countdown stays readable without leaking a
+vote. The room sees who decided instantly, who is agonising, and who has still not committed with three seconds
+left. Without that signal a blind countdown is dead air; with it, the wait is the tensest part of the phase.</p>
+
+<p>MAFIA reaches a similar interface from the opposite direction: their maps are built around a central voting
+area with sitting animations,<sup class="ref"><a href="#vt-note-2">[2]</a></sup> and their vote is a flat click
+with a live count. The difference is not the widget. Theirs is a free action resolved as it happens; this one is
+bought with the charge the town needs to win, and withheld until it is too late to change your mind.</p>
 
 <h2 id="vt-ties">Ties, and the Judge we are not building</h2>
 
@@ -112,15 +130,24 @@ lights were on, the charge is gone, nobody was removed, and the town paid full p
 to finish. The players who split the room carry that into the next one — exactly the accountability a Judge
 would launder away.</p>
 
+<p>Blind voting makes ties more common, and that is a deliberate cost rather than an oversight. Bandwagoning is
+what collapses a split room onto one target, and withholding the tally removes it &mdash; so a twelve-player
+round will split far more often than one where players watch the count and pile on. The charge budget must
+therefore be sized assuming a meaningful fraction of votes resolve to nothing. A vote that might burn the
+reserve for no removal is a genuinely fraught decision, which is the correct feeling for a scarce resource; it
+becomes a problem only if the budget was set as though every vote lands.</p>
+
 <h2 id="vt-anonymous">The dark ballot, under consideration</h2>
 
-<p>One variant is worth recording, tempting and costly in equal measure: a ballot cast in darkness, tally
-revealed but not the voters. It kills bandwagoning and protects the quiet player who is right.</p>
+<p>Simultaneous reveal already delivers most of what an anonymous ballot was for: nobody watches the count
+build, so nobody votes with the herd. What survives as a variant is narrower &mdash; revealing the tally without
+revealing <em>who</em> cast it. The arms would stay down, and only the numbers against each portrait would
+resolve.</p>
 
-<p>The cost should be stated plainly, because it is severe. The positional vote's whole value is that you can
-see who moved and when; an anonymous ballot deletes that channel, including the post-vote reads — who stood
-with the player who turned out innocent, who switched at the buzzer — that are the densest deduction material
-the genre has.</p>
+<p>The cost should be stated plainly, because it is severe. Post-vote reads are the densest deduction material
+the genre has: who pointed at the player who turned out innocent, who aimed at the accuser rather than the
+accused, who was still swinging when the buzzer caught them. Hiding the voters deletes all of it, and hands the
+killer a free vote every round with no account to give afterwards.</p>
 
 <div class="note warn"><span class="t">Watch out</span><p>The dark ballot is not the default and should not be
 prototyped as one. If it ships it ships as a separate mode, and whether that mode is worth maintaining stays

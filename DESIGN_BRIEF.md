@@ -86,6 +86,11 @@ sides want opposite things about the lights.
   traceable cost — so the blackout is itself evidence.
 - **Restoration** requires simultaneous inputs at separated stations. This is the mechanism that makes
   huddling lose.
+- **Players are scattered to random points across the map when an outage begins.** Without it the huddle
+  survives the vote: the town congregates to argue, the lights fall, and the outage opens with everyone
+  already in one room. Dispersal breaks the clump for free and punishes nobody. The trade is that position
+  does not carry across the boundary, so testimony about where somebody stood belongs to the phase it was
+  observed in.
 - **Generator charge is a finite match resource**, consumed by restoration, by holding lights on, and by
   calling votes (§9).
 
@@ -202,14 +207,27 @@ A match contains a limited number of votes, and each is power not spent on winni
 see" acquires a price; the town must argue whether an accusation is worth a vote; the resource ties into
 restoration.
 
-**Secondary — voting is physical and positional.** Players vote by moving: standing behind the accused,
-or onto a marked floor. Hesitation and last-second switching become visible social information.
+**Secondary — the vote is an aimed gesture, revealed simultaneously.** The character raises an arm and
+points, tracking the mouse. A portrait row carries every living player, **rendered in their assembled
+outfit rather than a headshot**, so the ballot speaks the same language as accusations made in the dark.
+
+**Nothing resolves until the buzzer.** Aiming is private during the countdown — no tally, no counts, no
+indication of who is pointing where. On zero, every arm snaps to its target at once and the portraits
+resolve together. Only **lock-in** is shown during the countdown (who has committed, never at whom), so
+the wait stays readable without leaking a vote.
+
+**Explicitly rejected — positional voting.** An earlier draft had players vote by standing behind the
+accused. It is discarded because it fights the premise: with no nameplates, a ballot counted by working
+out which body stands behind which body cannot be read. Do not reintroduce it.
 
 **Explicitly rejected:** a Judge-style dedicated tiebreaker role — a patch on a system where ties are
-common. With scarce votes, a tie should simply mean wasted power.
+common. With scarce votes, a tie should simply mean wasted power. Note that blind voting *increases* tie
+frequency by removing bandwagoning, so the charge budget must be sized assuming a meaningful fraction of
+votes resolve to nothing.
 
-**Variant under consideration (not the default):** anonymous ballot cast in darkness, tally revealed but
-not the voters. Powerful, but heavy information loss.
+**Variant under consideration (not the default):** revealing the tally without revealing who cast it.
+Simultaneous reveal already kills bandwagoning, so anonymity now buys only protection for the quiet
+player, at the price of every post-vote read.
 
 **Win conditions.** Town wins by restoring power / surviving to full restoration. The killer wins at
 parity **or** by running the generator to zero. A killer win condition tied to darkness rather than only

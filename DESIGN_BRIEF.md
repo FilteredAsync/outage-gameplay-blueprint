@@ -183,9 +183,69 @@ So evidence-based investigation is **not** a differentiator on its own. The hone
   cosmetic and become the recognition system. "It was someone in the red jacket." Design consequences:
   outfits must be distinguishable in silhouette and in low light, palettes matter mechanically, and two
   players in similar outfits becomes a gameplay event rather than a bug.
-- **Light is scarce and directional.** Not everyone has a flashlight. Carrying light means seeing but
-  being visible and identifiable; being dark means anonymous but blind. A group needs light to hold
-  together, and light makes them a beacon.
+- **Light is scarce and directional.** Carrying light means seeing but being visible and identifiable;
+  being dark means anonymous but limited. A group needs light to hold together, and light makes them a
+  beacon.
+
+### 8a. Visibility — how anyone sees anything (settled)
+
+**Dark must not mean black.** The thesis has two clauses and only the second is load-bearing: if darkness
+prevents *navigation* the game does not function, but if it prevents *identification* the game works as
+intended. The spec is therefore three radii, not one visibility value:
+
+| Layer | Range | What it gives |
+|---|---|---|
+| Navigate | always | geometry, walls, doorways, stairs read as shapes; nobody ever gropes blindly |
+| Detect | ~20–30 studs | a person is there — a silhouette, a movement |
+| Identify | ~5–8 studs, or in light | *who* it is, by outfit and build |
+
+**Detection range being far larger than identification range is the game.** You almost always know someone
+is near you; you rarely know who. Numbers above are starting points to tune, not decisions.
+
+**Three light sources, none of which is a player:**
+
+1. **Ambient floor** — emergency lighting, windows, exit signs, screens. Level design's job, not a system.
+   It guarantees navigation and creates **pools**: standing in one means you can be identified, standing
+   outside means you cannot. The map becomes a risk gradient rather than a uniform void.
+2. **Stations light themselves** — anything the town must find in the dark carries a pilot light or hum.
+   An objective you cannot locate is tedious, not tense, and a breaker on standby power is free fiction.
+3. **Sound as a first-class channel** — footsteps, breathing, doors, station hum, a scream with a
+   direction. Audio does half the navigation and most of the threat detection, and should be specified as
+   precisely as the radii.
+
+**REVISION — everyone carries a flashlight.** An earlier draft said "not everyone has a flashlight." That
+is discarded: it created haves and have-nots by lottery and handed some players a round of being blind.
+Everyone has one; the constraint is that **using it marks you**, plus a battery. The trade becomes a live
+decision made continuously rather than a roll at match start.
+
+**The battery recharges automatically at each light phase. There is nothing to scavenge.** It is a
+per-outage budget, so light is cheap early and scarce late — tension peaks in the last third, exactly when
+the town is scrambling to finish restoration. Battery pickups are explicitly rejected as a baseline: they
+are a second objective competing with restoration, they are the easier and more selfish one, and they
+convert social-deduction time into inventory-management time. (A *rare* oversized-charge pickup is
+acceptable as a later addition — a honeypot, never a necessity.)
+
+**Running out is a downgrade, not blindness.** A dead battery drops you to the ambient floor: you still
+navigate, you still detect people at range. You lose **identification and reach**. This is what makes
+spending the battery a real decision instead of a hoarding problem.
+
+**Do not link flashlight drain to generator charge.** Tempting — the town lighting up out of fear would
+literally spend what it needs to win — but players cannot observe an aggregate pool they are all drawing
+from, so it punishes them for something invisible. Keep the phase-level link that already exists (holding
+lights on during the *light* phase draws charge) and leave individual flashlight use free.
+
+**Vision is near-symmetric; the killer gets no night vision.** MAFIA gives its Mafia and Witch native night
+vision and sight through the EMP. Outage rejects that: if the killer identifies freely and nobody else can,
+the uncertain-identity thesis binds only the town and the killer plays an easier, different game. The
+killer's edge is **initiative and knowledge** — they know who they are and when they will strike.
+
+**The killer does not hunt, they stake out.** The town must reach known, fixed, self-lit stations to end
+the outage, so the killer picks one and waits, and the town knows they might be waiting. The restoration
+objective solves the killer's targeting problem for free.
+
+**A killer who cannot identify reliably can stab the wrong person** — an ally, or the one player about to
+vouch for them. Treat that as a feature: mistakes generate evidence, stories and comedy, and a killer with
+night vision never makes them.
 
 **Honest framing versus MAFIA.** They also replace the Roblox avatar — players pick a **disguise**, a
 character model bought with soft currency, and v2.1 renders the chosen disguise in the first-person

@@ -1,0 +1,96 @@
+<p class="eyebrow">THE CYCLE · VISIBILITY</p>
+<h1>Seeing in the dark</h1>
+<p class="kicker">If it is genuinely dark and nobody wears a name, something has to explain how a player finds a staircase, a generator, or a victim.</p>
+
+<ul class="toc">
+  <li><a href="#sd-objection">Dark must not mean black</a></li>
+  <li><a href="#sd-radii">The three radii</a></li>
+  <li><a href="#sd-pools">Where the light comes from</a></li>
+  <li><a href="#sd-sound">Sound as a first-class channel</a></li>
+  <li><a href="#sd-flashlight">The flashlight</a></li>
+  <li><a href="#sd-battery">The battery</a></li>
+  <li><a href="#sd-stakeout">How the killer finds anyone</a></li>
+  <li><a href="#sd-symmetry">Symmetric vision</a></li>
+</ul>
+
+<h2 id="sd-objection">Dark must not mean black</h2>
+
+<p>The sharpest objection raised against this design is also the simplest: if the map is genuinely dark and there are <a class="x" data-go="systems/identity//id-nameplates" href="#systems/identity//id-nameplates">no nameplates</a>, how does anyone navigate a corridor, how does the town find its stations, and how does the killer find a victim? The objection is real, and an earlier draft deserved it — it asserted darkness, gave perception one number, and left the rest to a prototype. This page is the specification that draft lacked.</p>
+
+<p>The thesis has two clauses — you cannot see, and you cannot be sure who anyone is — and only the second is load-bearing. Darkness that blocks <em>navigation</em> breaks the game: players stop playing a social game and start feeling along walls. Darkness that blocks <em>identification</em> is the game. Perception is therefore not a brightness value but a set of ranges doing different jobs.</p>
+
+<h2 id="sd-radii">The three radii</h2>
+
+<p>Three layers, specified separately. The ranges are starting points to tune, not decisions.</p>
+
+<table>
+  <tr><th>Layer</th><th>Starting range</th><th>What it gives</th><th>What breaks if it is wrong</th></tr>
+  <tr><td>Navigate</td><td>always on</td><td>geometry — walls, doorways, stairs, a room read as form rather than detail</td><td>too low and the round is tedious instead of tense</td></tr>
+  <tr><td>Detect</td><td>~20–30 studs</td><td>a person is there — a silhouette, a movement</td><td>too low and the map feels empty; the dread depends on company</td></tr>
+  <tr><td>Identify</td><td>~5–8 studs, or in light</td><td><em>who</em> it is, by outfit, palette and build</td><td>too high and the design collapses into a lit game</td></tr>
+</table>
+
+<p><strong>Detection range being several times larger than identification range is the entire design</strong>; everything else here is machinery serving that ratio. You almost always know someone is near you; you rarely know who. Presence is cheap, identity is expensive, and the gap between them is where every accusation and alibi in the game is manufactured.</p>
+
+<p>Identification degrades across the band rather than snapping on: a shape at fifteen studs, a build and a palette at ten, a readable outfit at six. Resolving the ambiguity requires closing distance — and closing distance is exactly how the <a class="x" data-go="systems/kill" href="#systems/kill">knife</a> works. Approaching someone to learn who they are is the same motion as approaching someone to kill them, indistinguishable until it resolves.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>The exact radii are open, and so is the falloff between them. What must survive tuning is the <em>ratio</em>: detect roughly three to five times identify. A detect radius larger than the average room turns every interior into a lit one.</p></div>
+
+<h2 id="sd-pools">Where the light comes from</h2>
+
+<p>Three sources, none of which is a player. The first is the <strong>ambient floor</strong>: emergency lighting, windows, exit signs, a screen left on. That is level design's job rather than a system, and it guarantees the navigate layer.</p>
+
+<p>The floor is not uniform. It arrives in <strong>pools</strong>, which turn the map from a void into a risk gradient: standing in one means you can be identified, standing a few metres outside means you cannot. Build maps so the fastest path between stations crosses light and the safest path does not.</p>
+
+<p>The second source is that <strong>stations light themselves</strong>. Anything the town must find in the dark carries a pilot light or a hum — an objective you cannot locate is tedious rather than tense, and a breaker on standby power is free fiction. The consequence is deliberate, and it is what makes the stakeout below possible: the map's fixed points are visible from a distance, and everyone knows where they are.</p>
+
+<h2 id="sd-sound">Sound as a first-class channel</h2>
+
+<p>Audio does half the navigation and most of the threat detection, and deserves specifying as precisely as the radii. Station hum is a navigation beacon — positional, constant, audible past detect range — so a lost player always has a bearing toward something that matters. Footsteps give rate and surface; walk versus run is the most informative sound in the game. Doors and barricades leave state that survives into the <a class="x" data-go="cycle/light" href="#cycle/light">light</a>. A scream gives a direction, and the <a class="x" data-go="systems/kill//kl-escalation" href="#systems/kill//kl-escalation">escalating kill signature</a> makes a second kill louder than the first.</p>
+
+<p>One rule governs all of it: <strong>audio gives bearing, never identity.</strong> Footsteps carry no per-player signature, because a recognisable sound is an identification channel and would undo the ratio above. The one exception is voluntary: calling out identifies you, which is a choice and can be a lie. Sound is also the channel a dead battery cannot take away. As prior art, MAFIA's Silencer perk removes the muzzle flash and caps gunshot audio at eighty studs,<sup class="ref"><a href="#sd-note-1">[1]</a></sup> making their combat a positional world event rather than a broadcast effect.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>How loud is loud is entirely open — audible radii for walking versus running, hum falloff, how far a first kill carries against a second. Prototype audio and vision together; tuning either alone gives the wrong answer.</p></div>
+
+<h2 id="sd-flashlight">The flashlight</h2>
+
+<p><strong>Everyone carries a flashlight.</strong> An earlier draft said not everyone would, and that was the weakest line in the design: it created haves and have-nots by lottery and handed some fraction of the lobby a match spent blind — usually the seat that already has the least to do. A constraint that arrives by dice is not one players can play against.</p>
+
+<p>The constraint is instead that <strong>using it marks you</strong>. A lit beam announces three things at once: a person is here, this is where they are looking, and — to anyone inside identify range of the lit area — this is what they are wearing. It extends your identify layer along a cone while projecting you into everyone else's detect layer. The best tool in the game is also a flare.</p>
+
+<p>MAFIA also issues every player a flashlight,<sup class="ref"><a href="#sd-note-2">[2]</a></sup> so a universal light is no differentiator. The difference is what a beam buys: there, names render above heads (observed in play), so a light confirms a position you could already read. Here the beam <em>is</em> the identification.</p>
+
+<h2 id="sd-battery">The battery</h2>
+
+<p>The battery <strong>recharges automatically at each light phase, and there is nothing to scavenge</strong>. It is a per-outage budget, and that one property produces the phase's danger curve for free: light is cheap in the first minute and scarce in the last, so tension peaks exactly when the town is most scattered and most desperate to finish restoration.</p>
+
+<p>Battery pickups are rejected as a baseline, and the reasoning matters because the idea keeps returning. A scattered pickup is a <em>second objective</em>, competing with restoration for the scarcest commodity in a dark phase: attention. It is also the easier and more selfish — restoration demands coordination with people you do not trust, a battery demands walking somewhere alone and pressing a key, and offered that choice players take the private objective and rationalise it afterwards. Worst, it converts social-deduction time into inventory time. A <em>rare</em> oversized charge is acceptable later as a honeypot, never as a baseline.</p>
+
+<p>What makes the mechanic safe is that <strong>running out is a downgrade, not blindness</strong>. A dead battery drops you to the ambient floor: you still navigate, still detect people at range, still hear everything. You lose identification and reach. The worst case is a harder version of the same game, not a removed player — which is what turns spending the battery into a decision instead of a hoarding problem.</p>
+
+<p>One rejected idea deserves its reasoning on the record: <strong>do not link flashlight drain to generator charge</strong>. It is tempting, because a frightened town would literally burn the resource it needs to win. It fails because players cannot observe an aggregate pool everyone draws from at once: you would be punished for other people's fear, unable to see it happening or argue about it. The phase-level link stays — holding fixed lights on draws <a class="x" data-go="cycle/power//pw-charge" href="#cycle/power//pw-charge">generator charge</a> in a way that is visible, collective and arguable. Individual use is free.</p>
+
+<div class="warn"><span class="t">Watch out</span><p>How much battery is open: seconds of burn per outage, whether drain is continuous or charged per activation, whether a low-power mode exists. Anchor it to outage duration, and tune so a disciplined player finishes with a little left and a nervous one finishes on the ambient floor.</p></div>
+
+<h2 id="sd-stakeout">How the killer finds anyone</h2>
+
+<p>The killer does not hunt, and that is deliberate: a roaming killer has the same radii as everyone else, detecting bodies at twenty-odd studs and unable to name any of them without committing to an approach. Roaming buys misidentification and exposure.</p>
+
+<p><strong>The killer stakes out.</strong> The town must reach known, fixed, self-lit stations to end the outage, and because <a class="x" data-go="cycle/power" href="#cycle/power">restoration requires simultaneous inputs in separated places</a>, those stations must be occupied by people who arrived separately. The killer picks one and waits outside its pool of light, watching a place where somebody has to stand still. The restoration objective solves the killer's targeting problem for free — no sonar, no reveal perk, no compensating mechanic at all.</p>
+
+<p>The town knows this, which is the good part. A station is not a safe place; it is a place you have to be. The argument about who goes where — already the engine of the <a class="x" data-go="overview/pillars//pl-inversion" href="#overview/pillars//pl-inversion">core inversion</a> — becomes an argument about who takes the exposed post. Counterplay is symmetric and cheap: send two, or post a watcher outside the pool, who sees the lit worker without being seen.</p>
+
+<h2 id="sd-symmetry">Symmetric vision</h2>
+
+<p>The killer gets no night vision. MAFIA gives its Mafia and Witch native night vision, and sight through their own blackout perk while every flashlight is dead.<sup class="ref"><a href="#sd-note-3">[3]</a></sup><sup class="ref"><a href="#sd-note-1">[1]</a></sup> Outage rejects that: if the killer identifies freely and nobody else can, the uncertain-identity thesis binds only the town, and every constraint on this page becomes a tax paid by one side. The killer's edge is initiative and knowledge — they know who they are, and they choose the moment.</p>
+
+<p>The upside is worth stating just as plainly. <strong>A killer who cannot identify reliably can stab the wrong person</strong> — an ally, or the one player about to vouch for them. That is a feature, not a leak: mistakes generate <a class="x" data-go="systems/evidence" href="#systems/evidence">evidence</a>, arguments and comedy, they produce the accusation worth <a class="x" data-go="resolution/voting//vt-cost" href="#resolution/voting//vt-cost">spending a vote on</a>, and they hand the town wins earned by reading a blunder rather than wins delivered by a reveal. A killer with night vision never makes them.</p>
+
+<p>All of it serves one sentence: in the dark you can see enough to play, and never enough to be sure.</p>
+
+<h2 id="sd-references">References</h2>
+<ol class="references">
+  <li id="sd-note-1"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Perks">"Perks"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="sd-note-2"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Night_Phase">"Night Phase"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+  <li id="sd-note-3"><a class="ext" href="https://wiki.toplinestudios.gg/wiki/Roles">"Roles"</a>. Roblox MAFIA Wiki. Retrieved August 2026.</li>
+</ol>

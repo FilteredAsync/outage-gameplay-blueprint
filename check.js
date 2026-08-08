@@ -9,7 +9,7 @@ const FRAG = path.join(ROOT, "fragments");
 
 const PANES = [
   "overview/start", "overview/pillars", "overview/loop",
-  "cycle/power", "cycle/dark", "cycle/light",
+  "cycle/power", "cycle/dark", "cycle/seeing", "cycle/light",
   "systems/kill", "systems/downed", "systems/evidence", "systems/identity",
   "resolution/voting",
   "roles/framework",
